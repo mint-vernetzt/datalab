@@ -10,8 +10,8 @@ library(dplyr)
 library(tidyr)
 library(DBI)
 
-#pfad <- "C:/Users/kbr/OneDrive - Stifterverband/MINTvernetzt (SV)/MINTv_SV_AP7 MINT-DataLab/02 Datenmaterial/01_Rohdaten/02_Alle Daten/"
-pfad <- "C:/Users/mis/OneDrive - Stifterverband/Dateiablage - MINTvernetzt (SV)/MINTv_SV_AP7 MINT-DataLab/02 Datenmaterial/01_Rohdaten/02_Alle Daten/"
+pfad <- "C:/Users/kbr/OneDrive - Stifterverband/MINTvernetzt (SV)/MINTv_SV_AP7 MINT-DataLab/02 Datenmaterial/01_Rohdaten/02_Alle Daten/"
+#pfad <- "C:/Users/mis/OneDrive - Stifterverband/Dateiablage - MINTvernetzt (SV)/MINTv_SV_AP7 MINT-DataLab/02 Datenmaterial/01_Rohdaten/02_Alle Daten/"
 
 # arbeitsmarkt_detail -----------------------------------------------------
 
@@ -70,6 +70,7 @@ data$ort <- ifelse(data$ort %in% help$Var1 & grepl("tadt", data$b),
                       stringr::str_c("Stadt ", data$ort), data$ort)
 data$ort <- ifelse(data$ort %in% help$Var1 & !grepl("tadt", data$b),
                       stringr::str_c("Landkreis ", data$ort), data$ort)
+data$ort <- ifelse(data$ort == "Landkreis Bremen", "Bremen", data$ort)
 
 # Oldenburg-Korrektur (Schreibfehler in Originalcode korrigiert)
 data$ort <- ifelse(grepl("Olde", data$ort), "Stadt Oldenburg", data$ort)
@@ -327,6 +328,7 @@ data_a$ort <- ifelse(data_a$ort %in% help$Var1 & grepl("tadt", data_a$b),
                    stringr::str_c("Stadt ", data_a$ort), data_a$ort)
 data_a$ort <- ifelse(data_a$ort %in% help$Var1 & !grepl("tadt", data_a$b),
                    stringr::str_c("Landkreis ", data_a$ort), data_a$ort)
+data_a$ort <- ifelse(data_a$ort == "Landkreis Bremen", "Bremen", data_a$ort)
 
 # Städtenamen korrigieren
 data_a$ort <- ifelse(grepl("Olde", data_a$ort), "Stadt Oldenburg", data_a$ort)
