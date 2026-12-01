@@ -9,7 +9,7 @@ daten_download <- function(r){
 
 ## MINT allgemein ----
 
-  if(fokus == FALSE){
+  if(fokus == "MINT-Nachwuchsförderung allgemein"){
 
   ### Daten Verlauf MINT ----
   t <- 2017:2025
