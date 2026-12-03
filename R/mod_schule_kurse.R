@@ -174,7 +174,7 @@ mod_schule_kurse_ui <- function(id){
         column(
           width = 8,
         p("Zoomt man auf die MINT-Fächer, zeigt sich: In den Leistungskursen heißt
-          MINT zu einem Großteil Mathematik. <br> 48 % der MINT-Leistungskursbelegungen sind in Mathematik, gefolgt von Biologie (28 %)
+          MINT zu einem Großteil Mathematik. 48 % der MINT-Leistungskursbelegungen sind in Mathematik, gefolgt von Biologie (28 %)
           und Physik (11 %). Kaum Oberstufenbelegungen entfallen dagegen auf Informatik."),
         p("Das hängt mit den Wahlmöglichkeiten in der Oberstufe zusammen.
           Während Mathematik oft ein Pflichtfach für das Abitur ist und auf gehobenem Leistungsniveau

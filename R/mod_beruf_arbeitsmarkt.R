@@ -92,11 +92,11 @@ mod_beruf_arbeitsmarkt_ui <- function(id){
         width = 12,
         column(
           width = 8,
-        p("Im Jahr 2023 arbeiten 23 % der sozialversicherungspflichtig Beschäftigten in einem MINT-Beruf und 77 % in anderen Bereichen.
+        p("Im Jahr 2025 arbeiten 23 % der sozialversicherungspflichtig Beschäftigten in einem MINT-Beruf und 77 % in anderen Bereichen.
         Bei den Auszubildenden ist der Anteil derer, die in einem MINT-Beruf lernen, sogar bei 30 %."),
         p("Die Zahl an MINT-Beschäftigten ist in den letzten 10 Jahren leicht gestiegen,
-          von 7 Mio. im Jahr 2014 auf 7,9 Mio. im Jahr 2023. Die Zahl der Auszubildenden hat im selben Zeitraum etwas abgenommen,
-          von rund 406.000 auf 390.000.")
+          von 7 Mio. im Jahr 2014 auf 7,9 Mio. im Jahr 2025. Die Zahl der Auszubildenden hat im Zeitraum von 2014 bis 2023 etwas abgenommen,
+          von rund 406.000 auf 391.000, steigt aber seitdem und liegt 2025 bei rund 412.000.")
         ),
         column(
           width = 12,
@@ -288,13 +288,13 @@ mod_beruf_arbeitsmarkt_ui <- function(id){
         width = 12,
         column(
           width = 8,
-        p("Der Frauenanteil in MINT-Berufen liegt bei nur 17,6 %, in Ausbildungen sogar nur bei 13,5 %.
+        p("Der Frauenanteil in MINT-Berufen liegt bei nur 17,7 %, in Ausbildungen sogar nur bei 13,7 %.
         In \"Nicht-MINT\"-Berufen und -Ausbildungen sind Frauen dagegen die Mehrheit.
         In den letzten zehn Jahren ist der Frauenanteil nur leicht gestiegen.
         Blickt man auf die absolute Anzahl an weiblichen MINT-Beschäftigten, ist diese in den letzten zehn Jahren allerdings durchaus gewachsen
-        - um 265.000. Das spricht dafür, dass zwar mehr Frauen, aber auch mehr Menschen insgesamt in MINT-Berufen arbeiten."),
+        - um 268.960. Das spricht dafür, dass zwar mehr Frauen, aber auch mehr Menschen insgesamt in MINT-Berufen arbeiten."),
         p("Manche MINT-Ausbildungen sind bei Frauen besonders beliebt.
-          2024 waren die Top-Ausbildungsberufe mit den meisten neuen weiblichen Azubis
+          2025 waren die Top-Ausbildungsberufe mit den meisten neuen weiblichen Azubis
           Augenoptiker:in,  Kfz-Mechatroniker:in und Mediengestalter:in.")
         ),
         column(

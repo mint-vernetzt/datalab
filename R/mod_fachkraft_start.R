@@ -308,9 +308,9 @@ mod_fachkraft_start_ui <- function(id){
           column(
             width = 8,
           p("
-          Vergleicht man die Berufsgruppen zeigt sich: Der Fachkräfteengpass in MINT-Berufen ist höher als im Nicht-MINT-Bereich.
-            Während 39 % der MINT-Berufe einen Fachkräfteengpass aufweisen, und weiter 34 % Anzeichen für einen Fachkräfteengpass zeigen,
-            sind es in den Nicht-MINT-Berufen nur jeweils 32 %. Auch die Indikatoren der Arbeitslosen-Stellen-Relation und
+          Vergleicht man die Berufsgruppen zeigt sich: Der Fachkräfteengpass ist in MINT-Berufen und in Nicht-MINT-Berufen ausgeprägt.
+            Während 29 % der MINT-Berufe einen Fachkräfteengpass aufweisen, und weiter 30 % Anzeichen für einen Fachkräfteengpass zeigen,
+            sind es in den Nicht-MINT-Berufen jeweils 31 % und 32. Auch die Indikatoren der Arbeitslosen-Stellen-Relation und
             Vakanzzeit weisen auf einen erhöhten Fachkräftebedarf in den MINT-Berufen hin."),
           p("Die hier betrachteten Indikatoren des Fachkräftebedarfs sind die Ergebnisse der
             Engpassanalyse der Bundesagentur für Arbeit, der Arbeitslosen-Stellen-Relation und der Vakanzzeit.
