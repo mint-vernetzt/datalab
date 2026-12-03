@@ -2439,14 +2439,14 @@ argument_großer_unterschied <- function(r) {
 
     quelle <- "Quelle: Bundesagentur für Arbeit, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
 
-    out_1 <- piebuilder_plotly(df_f, titel1, x="fachbereich", y = "prop", legend_y= 0.06,
+    out_1 <- piebuilder_plotly(df_f, titel1, x="fachbereich", y = "prop", legend_y= -0.06,
                                color=color_fachbereich, subtitel = subtitel1, quelle="") |>
       plotly::layout(
         annotations = list(
           list(
             text = quelle,
             x = 1,
-            y = -0.30,
+            y = -0.35,
             xref = "paper",
             yref = "paper",
             xanchor = "right",
@@ -2456,14 +2456,14 @@ argument_großer_unterschied <- function(r) {
           )
         )
       )
-    out_2 <- piebuilder_plotly(df_m, titel2, x="fachbereich", y = "prop", legend_y= 0.06,
+    out_2 <- piebuilder_plotly(df_m, titel2, x="fachbereich", y = "prop", legend_y= -0.06,
                                color=color_fachbereich, subtitel = subtitel2, quelle="")|>
       plotly::layout(
         annotations = list(
           list(
             text = quelle,
             x = 1,
-            y = -0.30,
+            y = -0.35,
             xref = "paper",
             yref = "paper",
             xanchor = "right",
@@ -2493,6 +2493,7 @@ argument_selbstkonzept <- function(r){
     jahr_select <- 2024
     region_select <- r$region_argumentationshilfe
     gruppe_select <- c("Mädchen", "Jungen")
+
 
     df_query <- glue::glue_sql("
     SELECT fach, indikator, geschlecht, typ, jahr, wert
@@ -2547,7 +2548,7 @@ argument_selbstkonzept <- function(r){
 
 
     titel <- ifelse(region_select == "Saarland",
-                    paste0("Selbsteinschätzung der eigenen Fähigkeiten in MINT-Fächern von Schüler:innen der 9. Klasse im ", region_select, " (", jahr_select, ")"),
+                    paste0("Diese Daten liegen für das Saarland nicht vor."),
                     paste0("Selbsteinschätzung der eigenen Fähigkeiten in MINT-Fächern von Schüler:innen der 9. Klasse in ", region_select, " (", jahr_select, ")"))
 
 

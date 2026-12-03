@@ -68,7 +68,6 @@ mod_schule_kurse_iqb_fragen_ui <- function(id){
                                    "Niedersachsen",
                                    "Nordrhein-Westfalen",
                                    "Rheinland-Pfalz",
-                                   "Saarland",
                                    "Sachsen",
                                    "Sachsen-Anhalt",
                                    "Schleswig-Holstein",
