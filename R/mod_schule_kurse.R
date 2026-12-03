@@ -71,13 +71,13 @@ mod_schule_kurse_ui <- function(id){
       shinydashboard::box(
         title = "Datenquellen",
         width = 5,
-        p("Die amtlichen Statistiken zeigen das aktuellste verfügbare Berichtsjahr 2024."),
+        p("Die amtlichen Statistiken zeigen das aktuellste verfügbare Berichtsjahr 2025."),
         p(style = "text-align: left; font-size = 16px",
-          tags$b(span("Schüler:innenzahlen der Oberstufe: Kultusministerkonferenz (KMK), 2025, auf Anfrage")),
-          "Daten des Berichtjahres 2025 im Herbst 2026 verfügbar."),
+          tags$b(span("Schüler:innenzahlen der Oberstufe: Kultusministerkonferenz (KMK), 2026, auf Anfrage")),
+          "Daten des Berichtjahres 2026 im Herbst 2027 verfügbar."),
         p(style = "text-align: left; font-size = 16px",
-          tags$b(span("Kompetenzdaten in Deutschland: Institut zur Qualitätsentwicklung im Bildungswesen (IQB), 2023, freier Download.")),
-          "Die Auswertung des IQB-Bildungstends 2024 mit Fokus auf MINT wird voraussichtlich im Herbst 2025 ergänzt."),
+          tags$b(span("Kompetenzdaten in Deutschland: Institut zur Qualitätsentwicklung im Bildungswesen (IQB), 2025, freier Download.")),
+          "Der nächste IQB-Bildungstrend (Primarstufe) erscheint voraussichtlich 2028, der nächste für die Sekundarstufe I (Deutsch, Englisch, Französisch) 2029 und der MINT-Bildungstrend 2031."),
         p(style = "text-align: left; font-size = 16px",
           "Weitere Statistiken über die Belegung von MINT-Fächern in anderen Klassenstufen oder Schulformen liegen uns derzeit nicht vor.")
         )
@@ -92,9 +92,9 @@ mod_schule_kurse_ui <- function(id){
         width = 12,
         column(
           width = 8,
-        p("Im Jahr 2024 entfallen 26 % der Grundkursbelegungen auf ein MINT-Fach.
+        p("Im Jahr 2025 entfallen 25 % der Grundkursbelegungen auf ein MINT-Fach.
         Der MINT-Anteil an Leistungskursbelegungen ist noch einmal etwas höher:
-        knapp 31 % der Belegungen sind in MINT."),
+        knapp 30 % der Belegungen sind in MINT."),
         p("Wie viel MINT in grundlegendem und gehobenem Leistungsniveau belegt werden kann,
         ist von den Wahlmöglichkeiten in den Bundesländern abhängig. Das ist bei einer Betrachtung
         einzelner Bundesländer zu berücksichtigen."),
@@ -174,9 +174,8 @@ mod_schule_kurse_ui <- function(id){
         column(
           width = 8,
         p("Zoomt man auf die MINT-Fächer, zeigt sich: In den Leistungskursen heißt
-          MINT zu einem Großteil Mathematik. 45 % der MINT-Leistungskursbelegungen sind in Mathematik, gefolgt von Biologie (30 %)
-          und Physik (12 %).
-          Kaum Oberstufenbelegungen entfallen dagegen auf Informatik."),
+          MINT zu einem Großteil Mathematik. <br> 48 % der MINT-Leistungskursbelegungen sind in Mathematik, gefolgt von Biologie (28 %)
+          und Physik (11 %). Kaum Oberstufenbelegungen entfallen dagegen auf Informatik."),
         p("Das hängt mit den Wahlmöglichkeiten in der Oberstufe zusammen.
           Während Mathematik oft ein Pflichtfach für das Abitur ist und auf gehobenem Leistungsniveau
           angeboten wird, sind Oberstufenangebote in Informatik weniger verbreitet.",
@@ -281,7 +280,7 @@ mod_schule_kurse_ui <- function(id){
         p("Diese ähnliche Kurswahl hängt vielleicht auch mit Kursbelegungsvorgaben zusammen,
         nach denen oft alle mindestens ein oder mehrere MINT-Fächer wählen müssen.
         Was sich unterscheidet, ist, welche MINT-Fächer eher von Jungen oder Mädchen belegt werden.
-          Der Mädchenanteil in Biologie-Leistungs- und -Grundkursen liegt 2024 bei um die 60 %.
+          Der Mädchenanteil in Biologie-Leistungs- und -Grundkursen liegt 2025 bei um die 60 %.
           In Physik-Leistungskursen ist der Mädchenanteil dagegen bei knapp einem Viertel,
           in Informatik-Leistungskursen bei rund 17 %.")
         ),
