@@ -236,8 +236,6 @@ kurse_verlauf_single <- function(r) {
     quelle <- "Quelle der Daten: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
     out <- linebuilder_plotly(df, titel, x = "jahr", y = "prop", group = "indikator", color = color, quelle = quelle)
 
-
-
   } else if (absolut_selector=="Anzahl") {
 
     # order years for plot
@@ -2641,7 +2639,7 @@ iqb_mathe_mittel_zeitverlauf <- function(r){
               )
           )
 
-        quelle_y <- -0.22
+        quelle_y <- -0.23
 
 
       } else if (indikator_select == "nach Zuwanderungsgeschichte") {
@@ -2683,7 +2681,7 @@ iqb_mathe_mittel_zeitverlauf <- function(r){
               )
           )
 
-        quelle_y <- -0.28
+        quelle_y <- -0.32
 
 
       } else if (indikator_select == "nach sozialem Status") {
@@ -2724,7 +2722,7 @@ iqb_mathe_mittel_zeitverlauf <- function(r){
               )
           )
 
-        quelle_y <- -0.28
+        quelle_y <- -0.32
 
       }
 
@@ -2858,7 +2856,7 @@ iqb_mathe_mittel_zeitverlauf <- function(r){
 
 
   titel <- paste0(
-    "Durchschnittliche Leistung (erreichte Punktzahl) der 9.Klässler:innen in MINT-Kompetenztests ", jahr_select," ",
+    "Durchschnittliche Leistung (erreichte Punktzahl) der 9.Klässler:innen in MINT-Kompetenztests (", jahr_select,") ",
     indikator_select,
     praep,
     bl_select

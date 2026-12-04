@@ -1228,7 +1228,6 @@ plot_international_top10_gender <- function(r) {
 
 plot_international_mint_top_10 <- function(r){
 
-
 # ui inputs laden
 avg_line <- r$show_avg_ti
 inpy <- r$map_y_ti
@@ -1452,7 +1451,7 @@ plot_international_schule_map <- function(r) {
 
     dfs <- dfs %>%
       dplyr::mutate(
-        .tooltip = paste0(
+        tooltip = paste0(
           "<b>", land, "</b><br>",
           "Punktzahl: ",formatC(wert, format = "f", digits = 1, decimal.mark = ",")
         )
@@ -1463,7 +1462,7 @@ plot_international_schule_map <- function(r) {
 
     dfs <- dfs %>%
       dplyr::mutate(
-        .tooltip = paste0(
+        tooltip = paste0(
           "<b>", land, "</b><br>",
           "Anteil: ", display_wert, " %"
         )
@@ -1549,11 +1548,9 @@ plot_international_schule_map <- function(r) {
 
 
 plot_international_schule_verlauf <- function(r) {
-#browser()
+
 
   label_v <-r$verlauf_l_int_schule
-  #fach_v <- r$verlauf_f_pisa_int_schule
-
 
 
   if (label_v == "TIMSS") {
@@ -1609,7 +1606,13 @@ plot_international_schule_verlauf <- function(r) {
     )
 
 
-  laender_v <- r$verlauf_land_int_schule
+  if (label_v == "PISA") {
+    laender_v <- r$verlauf_land_pisa_int_schule
+  }
+
+  if (label_v == "TIMSS") {
+    laender_v <- r$verlauf_land_timss_int_schule
+  }
 
   if (!is.null(laender_v)) {
 
@@ -1642,6 +1645,7 @@ plot_international_schule_verlauf <- function(r) {
     ")"
   )
 
+
   p <- linebuilder_plotly(
     df = dfs,
     titel = titel,
@@ -1658,13 +1662,8 @@ plot_international_schule_verlauf <- function(r) {
 
 
 
-
-
-
-
 plot_international_schule_item <- function(r) {
 
-  laender_labels <- r$label_laender_timss
   darstellung <- r$darstellung_timss_int_schule
   timerange <- r$item_y_int_schule
   label_m <- "TIMSS"
@@ -1739,6 +1738,7 @@ plot_international_schule_item <- function(r) {
     )) %>%
     dplyr::filter(!is.na(count))
 
+
   plot_data <- plot_data %>%
     dplyr::mutate(
       tooltip = paste0(
@@ -1750,9 +1750,6 @@ plot_international_schule_item <- function(r) {
       )
     )
 
-  plot_data <- plot_data %>%
-  dplyr::inner_join(countries_names, by = "land") %>%
-    dplyr::mutate(alpha2 = toupper(alpha2))
 
   plot_data <- plot_data %>%
     dplyr::mutate(wert = dplyr::case_when(
@@ -1785,12 +1782,12 @@ plot_international_schule_item <- function(r) {
 
   if (darstellung == "Scatterplot") {
 
+    laender_labels <- r$label_laender_timss
 
     plot_data <- plot_data %>%
       dplyr::mutate(
         mittelwert = (wert_Mädchen + wert_Jungen) / 2,
         differenz = wert_Jungen - wert_Mädchen,
-
         tooltip = paste0(
           "<span style='font-size:15px;'>",
           "<b>", land, "</b><br>",
@@ -1816,9 +1813,24 @@ plot_international_schule_item <- function(r) {
       # optional: Länder beschriften
       plot_data_labels <- plot_data %>%
         dplyr::filter(
-          land == "Deutschland" |
-            land %in% laender_labels
+          land %in% laender_labels
         )
+
+      # download vorbereiten
+      df_json <- jsonlite::toJSON(
+        plot_data,
+        dataframe = "rows",
+        auto_unbox = TRUE,
+        na = "null"
+      )
+
+      titel_js  <- gsub("'", "\\\\'", stringr::str_squish(titel_wrapped))
+      quelle_js <- gsub("'", "\\\\'", quelle)
+
+      x_js <- "Mittlere Test-Punktzahl"
+      y_js <- "Differenz Jungen - Mädchen"
+      group_js <- "Signifikanzgruppe"
+
 
 
       p <- plotly::plot_ly(
@@ -1828,15 +1840,23 @@ plot_international_schule_item <- function(r) {
         type = "scatter",
         mode = "markers",
         text = ~tooltip,
-        hovertemplate = paste( "%{text}<extra></extra>" ),
+        hovertemplate = "%{text}<extra></extra>",
         color = ~group,
         colors = c(
           "kein signifikanter Unterschied" = "#66cbaf",
           "Jungen signifikant besser" = "#D0A9CD",
           "Mädchen signifikant besser" = "#154194"
         ),
-        marker = list(size = 10)
+        marker = list(size = 10),
+        hoverlabel = list(
+          bgcolor = "white",
+          bordercolor = "black",
+          font = list(
+            color = "black"
+          )
+        )
       )
+
 
 
       # horizontale Referenzlinie
@@ -1856,6 +1876,8 @@ plot_international_schule_item <- function(r) {
 
       p <- p %>%
         plotly::layout(
+          hoverlabel = list(bgcolor = "white",
+                            font = list(size = 12)),
           font = list(
             family = "Calibri, sans-serif"
           ),
@@ -1943,6 +1965,76 @@ plot_international_schule_item <- function(r) {
 
       }
 
+      p <- p %>%
+        plotly::config(
+          displaylogo = FALSE,
+          modeBarButtonsToRemove = c(
+            "pan2d",
+            "select2d",
+            "lasso2d",
+            "autoScale2d",
+            "resetScale2d",
+            "hoverClosestCartesian",
+            "hoverCompareCartesian",
+            "toggleSpikelines"
+          ),
+          modeBarButtonsToAdd = list(
+            list(
+              name = "Download Daten für KI als txt",
+              icon = list(
+                path = "M14,2H6C4.9,2,4,2.9,4,4v16c0,1.1,0.9,2,2,2h12c1.1,0,2-0.9,2-2V8L14,2z M14,4.5L17.5,8H14V4.5z M18,20H6V4h6v6h6V20z",
+                width = 24,
+                height = 24
+              ),
+              click = htmlwidgets::JS(sprintf("
+          function(gd) {
+
+            var rows = %s;
+
+            var filename = 'IQB_Gruppenvergleich.txt';
+
+            var text = '';
+
+            text += 'Titel: %s\\n';
+            text += 'X-Achse: %s\\n';
+            text += 'Y-Achse: %s\\n';
+            text += 'Gruppierung: %s\\n';
+            text += 'Quelle: %s\\n\\n';
+
+            var cols = Object.keys(rows[0]);
+
+            text += cols.join('\\t') + '\\n';
+
+            rows.forEach(function(row) {
+              var vals = cols.map(function(col) {
+                return row[col] == null ? '' : row[col];
+              });
+
+              text += vals.join('\\t') + '\\n';
+            });
+
+            var blob = new Blob(
+              [text],
+              {type: 'text/plain;charset=utf-8;'}
+            );
+
+            var link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            link.click();
+          }
+        ",
+                                              df_json,
+                                              titel_js,
+                                              x_js,
+                                              y_js,
+                                              group_js,
+                                              quelle_js
+              ))
+            )
+          )
+        )
+
 
       return(p)
 
@@ -1952,9 +2044,12 @@ plot_international_schule_item <- function(r) {
   } else if (darstellung == "Karte") {
 
 
-
   # Geodaten mit df verbinden
   geodata <- readRDS(paste0("data/", "world_choropleth.rds"))
+
+  plot_data <- plot_data %>%
+    dplyr::inner_join(countries_names, by = "land") %>%
+    dplyr::mutate(alpha2 = toupper(alpha2))
 
     map_data <-
       sf::st_as_sf(dplyr::left_join(
@@ -2165,10 +2260,8 @@ plot_international_schule_item <- function(r) {
       )
 
   return(p)
+  }
 }
-}
-
-
 
 
 
@@ -2183,7 +2276,9 @@ plot_international_schule_migration <- function(r) {
   if (is.null(fach_m)) { fach_m <- ""}
 
   if (label_m == "TIMSS") {
-    lander <- r$regio_int_schule_timss
+
+    lander <- DBI::dbGetQuery(con, "SELECT DISTINCT land FROM schule_timss ORDER BY land")$land
+
     this_ordnung <- switch(
       leistungsindikator_m,
       "nach Geschlecht" = "Gender",
@@ -2225,8 +2320,19 @@ plot_international_schule_migration <- function(r) {
   }
   if (label_m == "PISA") {
 
+    lander <- c(
+      "OECD Durchschnitt",
+      "Australien", "Österreich", "Belgien", "Kanada", "Chile",
+      "Kolumbien", "Tschechische Republik", "Dänemark", "Estland",
+      "Finnland", "Frankreich", "Deutschland", "Griechenland",
+      "Ungarn", "Island", "Irland", "Israel", "Italien", "Japan",
+      "Korea, Republik von", "Lettland", "Litauen", "Luxemburg",
+      "Mexiko", "Niederlande", "Neuseeland", "Norwegen", "Polen",
+      "Portugal", "Slowakei", "Slowenien", "Spanien", "Schweden",
+      "Schweiz", "Türkei", "Großbritannien", "Vereinigte Staaten",
+      "Costa Rica"
+    )
 
-    lander <- r$regio_int_schule_pisa
     shiny::req(lander)
 
     this_bereich <- switch(
@@ -2429,15 +2535,21 @@ plot_international_schule_migration <- function(r) {
   shiny::validate(
     shiny::need(
       nrow(plot_data) > 0,
-      "Für diese Auswahl sind keine Daten verfügbar."
+      "Für diese Auswahl sind keine Daten verfügbar. Nutzen Sie eine andere Filter-Kombination,
+      z. B. ein anderes Fach oder einen anderen Indikator."
     )
   )
+
 
 # Nach der ersten Gruppe sortieren
   sortier_spalte <- if (label_m == "PISA" && leistungsindikator_m == "nach Zuwanderungsgeschichte") {
     "wert"  # Erste Generation
   } else {
-    spalten[1]
+    if(leistungsindikator_m == "nach Geschlecht"){
+      "wert" # für Mädchen als Sortier-Reverenz
+    } else{
+      spalten[1]
+    }
   }
 
   land_reihenfolge <- plot_data |>
@@ -2559,7 +2671,6 @@ plot_international_schule_migration <- function(r) {
 
   p <- p |>
     plotly::layout(
-      height = 1000,
       font = list(family = "Calibri Regular"),
       title = list( x = 0.5, y=0.98,
         text = titel,
@@ -2586,7 +2697,7 @@ plot_international_schule_migration <- function(r) {
       legend = list(
         orientation = "h",
         x = 0.5,
-        y = -0.02,
+        y = -0.05,
         xanchor = "center",
         yanchor = "top"
       ),
@@ -2594,7 +2705,7 @@ plot_international_schule_migration <- function(r) {
         list(
           text = quelle,
           x = 0,
-          y = -0.08,
+          y = -0.15,
           xref = "paper",
           yref = "paper",
           showarrow = FALSE,
@@ -2608,7 +2719,6 @@ plot_international_schule_migration <- function(r) {
         )
       )
     )
-
 
 
 
@@ -4554,11 +4664,11 @@ plot_international_top10_mint_arb_gender <- function(r) {
 
 
   plot_top <- balkenbuilder_plotly(df=df_top, x=x, y=y, titel=title_top, orientation = "h", wrap_width = 40,
-                                   group=NULL, color = color,order = order_top, margin_t=100, titel_y=0.97,
+                                   group=NULL, color = color,order = order_top, margin_t=140, titel_y=0.97,
                                    stacking = FALSE, percent = TRUE, quelle=quelle)
 
   plot_bottom <- balkenbuilder_plotly(df=df_bottom, x=x, y=y, titel=title_bot, orientation = "h", wrap_width = 40,
-                                      group=NULL, color = color,order = order_bottom, margin_t=100, titel_y=0.97,
+                                      group=NULL, color = color,order = order_bottom, margin_t=140, titel_y=0.97,
                                       stacking = FALSE, percent = TRUE, quelle=quelle)
 
 
