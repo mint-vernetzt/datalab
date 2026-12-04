@@ -197,8 +197,9 @@ mod_beruf_arbeitsmarkt_ui <- function(id){
         width = 12,
         column(
           width = 8,
-        p("Zoomt man auf den MINT-Fachbereich, sieht man, dass rund 80 % der MINT-Beschäftigten in einem technischen oder Ingenieurberuf arbeiten.
-          Weitere gut 14 % sind beruflich im Bereich Informatik tätig. Die restlichen 6 % arbeiten in Mathematik oder Naturwissenschaft.")
+        p("Zoomt man auf den MINT-Fachbereich, sieht man, dass knapp 80 % der MINT-Beschäftigten
+        in einem technischen oder Ingenieurberuf arbeiten.
+          Weitere rund 15 % sind beruflich im Bereich Informatik tätig. Die restlichen knapp 7 % arbeiten in Mathematik oder Naturwissenschaft.")
         ),
         column(
           width = 12,

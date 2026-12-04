@@ -79,8 +79,8 @@ mod_home_start_ui <- function(id){
           37 % der Studierenden und rund ein Drittel der Auszubildenden in MINT.
           Unter den Beschäftigten ist der MINT-Anteil geringer. Hier üben Stand 2025 rund 23 %
           der sozialversicherungspflichtigen Beschäftigten eine MINT-Tätigkeit aus.
-          In den letzten zehn Jahren sind die prozentualen Anteile relativ konstant geblieben.
-          Leichte Veränderungen sieht man in den absoluten Zahlen.")
+          In den letzten zehn Jahren sind die prozentualen Anteile relativ konstant geblieben;
+          der Anteil von MINT-Leistungskursen war rückläufig.")
         ),
         column(
           width = 12,
