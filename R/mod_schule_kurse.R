@@ -177,7 +177,7 @@ mod_schule_kurse_ui <- function(id){
           MINT zu einem Großteil Mathematik. 48 % der MINT-Leistungskursbelegungen sind in Mathematik, gefolgt von Biologie (28 %)
           und Physik (11 %). Kaum Oberstufenbelegungen entfallen dagegen auf Informatik."),
         p("Das hängt mit den Wahlmöglichkeiten in der Oberstufe zusammen.
-          Während Mathematik oft ein Pflichtfach für das Abitur ist und auf gehobenem Leistungsniveau
+          Während Mathematik teilweise ein Pflichtfach für das Abitur ist und auf gehobenem Leistungsniveau
           angeboten wird, sind Oberstufenangebote in Informatik weniger verbreitet.",
         )
         ),
@@ -277,8 +277,8 @@ mod_schule_kurse_ui <- function(id){
           width = 8,
         p("Der Mädchenanteil in MINT-Oberstufenfächern liegt mit 52 % bei gut der Hälfte.
         In \"Nicht-MINT\"-Fächern machen Mädchen 55 % der Kursteilnehmenden aus."),
-        p("Diese ähnliche Kurswahl hängt vielleicht auch mit Kursbelegungsvorgaben zusammen,
-        nach denen oft alle mindestens ein oder mehrere MINT-Fächer wählen müssen.
+        p("Diese ähnliche Kurswahl hängt zum Teil auch mit Kursbelegungsvorgaben zusammen,
+        nach denen alle mindestens ein oder mehrere MINT-Fächer in der Oberstufe belegen müssen.
         Was sich unterscheidet, ist, welche MINT-Fächer eher von Jungen oder Mädchen belegt werden.
           Der Mädchenanteil in Biologie-Leistungs- und -Grundkursen liegt 2025 bei um die 60 %.
           In Physik-Leistungskursen ist der Mädchenanteil dagegen bei knapp einem Viertel,
