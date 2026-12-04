@@ -1,6 +1,7 @@
 
 # Regioberichte gebündelte Downloads
 
+# evtl top 3 ausbildungsberufe hinzufügen
 
 pkgload::load_all(".")
 library(plotly)
@@ -8,12 +9,6 @@ library(plotly)
 con <- DBI::dbConnect(duckdb::duckdb(), "data/mint_db.duckdb", read_only = TRUE)
 
 pfad1 <- "C:/Users/mis/OneDrive - Stifterverband/Dateiablage - MINTvernetzt (SV)/MINTv_SV_AP7 MINT-DataLab/08 GPT_KI Analysehilfe/08_Regionalberichte/Abbildungen_2025"
-
-# -------------------------------------------------------------------------------
-# TODO:
-# pfad anders definieren für die einmaligen grafiken
-# code mit funktionen optimieren und durch die loopen
-# -------------------------------------------------------------------------------
 
 
 # Plotly-Grafik als PNG speichern (ohne Python, braucht Chrome oder Edge)
@@ -65,8 +60,72 @@ exportiere <- function(p, png_datei, pfad, kz, breite, hoehe, datenspeziell = NU
                 kz = kz, datenspeziell = datenspeziell)
 }
 
+# Feste Reihenfolge und Farben für alle Kuchendiagramme (3 - Berufswahl)
+pie_formatieren <- function(p) {
+
+  farben_beruf <- c(
+    "andere Berufsfelder"             = "#efe8e6",
+    "Technik (gesamt)"                = "#00A87A",
+    "Informatik"                      = "#2D6BE1",
+    "Mathematik, Naturwissenschaften" = "#fcc433"
+  )
+
+
+  p_b <- plotly::plotly_build(p)
+  tr  <- p_b$x$data[[1]]
+
+  labels <- as.character(unlist(tr$labels))
+  werte  <- as.numeric(unlist(tr$values))
+
+  ord    <- order(match(labels, names(farben_beruf)))
+  labels <- labels[ord]
+  werte  <- werte[ord]
+
+  p_b$x$data[[1]]$labels       <- labels
+  p_b$x$data[[1]]$values       <- werte
+  p_b$x$data[[1]]$sort         <- FALSE
+  p_b$x$data[[1]]$marker$colors <- unname(farben_beruf[labels])
+  p_b$x$data[[1]]$text         <- paste0(formatC(werte, format = "f", digits = 1, decimal.mark = ","), " %")
+  p_b$x$data[[1]]$texttemplate <- "%{text}"
+  p_b$x$data[[1]]$textposition <- "outside"
+
+  p_b
+}
+
+# kursbelegungen labels
+kurs_labels <- function(p, schwelle = 3) {
+  x_all <- lapply(p$x$data, function(tr) as.character(unlist(tr$x)))
+  y_all <- lapply(p$x$data, function(tr) as.numeric(unlist(tr$y)))
+
+  for (i in seq_along(p$x$data)) {
+    nm <- p$x$data[[i]]$name
+    if (is.null(nm) || !grepl("Leistungs|Grund", nm, ignore.case = TRUE)) next
+
+    werte <- y_all[[i]]
+    p$x$data[[i]]$mode <- "lines+markers+text"
+    p$x$data[[i]]$text <- formatC(werte, format = "f", digits = 1, decimal.mark = ",")
+
+    if (!grepl("Grund", nm, ignore.case = TRUE)) {
+      p$x$data[[i]]$textposition <- "top center"
+      next
+    }
+
+    p$x$data[[i]]$textposition <- sapply(seq_along(werte), function(j) {
+      andere <- unlist(lapply(setdiff(seq_along(p$x$data), i), function(k) {
+        y_all[[k]][x_all[[k]] == x_all[[i]][j]]
+      }))
+      andere <- andere[is.finite(andere)]
+      naehe  <- andere[abs(andere - werte[j]) < schwelle]
+
+      if (any(naehe < werte[j])) "top center" else "bottom center"
+    })
+
+  }
+  p
+}
+
 # Enpgass Label: Horizontale Mitte jedes Anteils
-# anteile: Anzahl Cubes pro Farbe
+# Anteile: Anzahl Cubes pro Farbe
 label_engpass <- function(anteile) {
   ende   <- cumsum(anteile)
   start  <- ende - anteile
@@ -101,6 +160,15 @@ laender_alle <- c(
 # Auswahl für den Lauf: Kürzel hier nach Belieben ändern, für alle Länder: laender <- laender_alle
 #laender <- laender_alle[c("BW", "BE")]
 laender <- laender_alle
+
+# Auswahl welche Grafik
+alle_grafiken <- FALSE                  # TRUE = alle, FALSE = Auswahl
+nur_grafiken  <- c("7")              # wird nur bei FALSE benutzt
+
+soll <- function(nr) {
+  if (alle_grafiken) return(TRUE)
+  nr %in% nur_grafiken
+}
 
 # Grafikfunktion Loop ----
 
@@ -150,7 +218,7 @@ for (kz in names(laender)) {
     level_arbeitsmarkt_wahl_gender_pie   = "Beschäftigte",
 
     # plot 7
-    date_kurse_einstieg_verlauf      = c(2017, 2024),
+    date_kurse_einstieg_verlauf      = c(2017, 2025),
     region_kurse_einstieg_verlauf    = bl,
     abs_zahlen_kurse_einstieg_verlauf = "In Prozent",
 
@@ -178,10 +246,14 @@ for (kz in names(laender)) {
 
 
 # 1 - beschäftigte verlauf ----
+  if (soll("1")) {
+
   p1 <- stil(plotly::plotly_build(argument_verlauf_1(r)))
   exportiere(p1, f1, pfad, kz, 1000, 600)
 
+  }
 # 2 - landkarte ----
+if (soll("2")) {
   if (!kz %in% c("BE", "HB", "HH")) {
     karte2 <- arbeitsmarkt_lk_detail_map(r)
 
@@ -191,9 +263,12 @@ for (kz in names(laender)) {
     karte_daten <- karte_daten[order(-as.numeric(karte_daten$prob)), , drop = FALSE]
 
     exportiere(karte2, f2, pfad, kz, 1000, 800, datenspeziell = karte_daten)
+   }
   }
 
 # 3 - berufswahl ----
+  if (soll("3")) {
+
   plots <- arbeitsmarkt_wahl_gender(r)
 
   p3a <- plots[[1]] |>
@@ -203,7 +278,8 @@ for (kz in names(laender)) {
       annotations = list(),
       legend = list(y = -0.06, x = 0.5, xanchor = "center", yanchor = "top"),
       margin = list(t = 40, b = 140)
-    )
+    ) |>
+    pie_formatieren()
 
   p3b <- plots[[2]] |>
     plotly::style(texttemplate = "%{value:.1f} %", textposition = "outside") |>
@@ -212,21 +288,29 @@ for (kz in names(laender)) {
       annotations = list(),
       legend = list(y = -0.06, x = 0.5, xanchor = "center", yanchor = "top"),
       margin = list(t = 40, b = 140)
-    )
+    ) |>
+    pie_formatieren()
 
   exportiere(p3a, f3a, pfad, kz, 400, 450, txt_p = plots[[1]])
   exportiere(p3b, f3b, pfad, kz, 400, 450, txt_p = plots[[2]])
+  }
 
 # 4 - nachwuchs verlauf ----
+  if (soll("4")) {
+
   p4 <- stil(plotly::plotly_build(argument_verlauf_2(r)))
   exportiere(p4, f4, pfad, kz, 1000, 600)
+  }
 
 # 5 - nachwuchs verlauf MINT ----
+  if (soll("5")) {
+
   p5 <- stil(plotly::plotly_build(argument_nachwuchs(r)))
   exportiere(p5, f5, pfad, kz, 1000, 600)
+  }
 
 # 6 - IQB Mindeststandards ----
-
+  if (soll("6")) {
   p6a <- stil(plotly::plotly_build(iqb_linien(r4)))
   p6b <- stil(plotly::plotly_build(iqb_linien(r9)))
 
@@ -265,48 +349,19 @@ for (kz in names(laender)) {
 
   exportiere(p6a, f6a, pfad, kz, 500, 550)
   exportiere(p6b, f6b, pfad, kz, 500, 550)
+  }
 
 # 7 - Kursbelegungen ----
-  p7 <- stil(plotly::plotly_build(kurse_verlauf_single(r)))
+if (soll("7")) {
 
-  # Labels für Leistungskurse und Grundkurse (label ausblenden wenn werte nah beieinander)
-  for (i in seq_along(p7$x$data)) {
-    nm <- p7$x$data[[i]]$name
-
-    if (grepl("Leistungs|Grund", nm, ignore.case = TRUE)) {
-      y <- as.numeric(unlist(p7$x$data[[i]]$y))
-
-      p7$x$data[[i]]$mode <- "lines+markers+text"
-      p7$x$data[[i]]$text <- formatC(y, format = "f", digits = 1, decimal.mark = ",")
-      p7$x$data[[i]]$textposition <- "top center"
-    }
-  }
-  x_all <- lapply(p7$x$data, function(tr) as.character(unlist(tr$x)))
-  y_all <- lapply(p7$x$data, function(tr) as.numeric(unlist(tr$y)))
-
-  for (i in seq_along(p7$x$data)) {
-    nm <- p7$x$data[[i]]$name
-    if (is.null(nm) || !grepl("Grund", nm, ignore.case = TRUE)) next
-
-    labels <- p7$x$data[[i]]$text
-
-    for (j in seq_along(y_all[[i]])) {
-      werte_im_jahr <- unlist(lapply(seq_along(p7$x$data), function(k) {
-        index <- which(x_all[[k]] == x_all[[i]][j])
-        y_all[[k]][index]
-      }))
-
-      werte_im_jahr <- werte_im_jahr[is.finite(werte_im_jahr)]
-
-      if (diff(range(werte_im_jahr)) <= 5) {
-        labels[j] <- ""
-      } }
-    p7$x$data[[i]]$text <- labels
+    p7 <- kurs_labels(stil(plotly::plotly_build(kurse_verlauf_single(r))))
+    exportiere(p7, f7, pfad, kz, 1000, 600)
   }
 
-  exportiere(p7, f7, pfad, kz, 1000, 600)
 
 # 8 - Lehramt Studizahlen ----
+  if (soll("8")) {
+
   p8 <- stil(plotly::plotly_build(studienzahl_verlauf_single(r)))
 
   # labels
@@ -319,9 +374,11 @@ for (kz in names(laender)) {
   }
 
   exportiere(p8, f8, pfad, kz, 1000, 600)
-
+  }
 
 # 9 - Enpassrisiko ----
+  if (soll("9")) {
+
   p9 <- plot_fachkraft_epa_bulas(r)
   p9 <- lapply(p9, plotly::plotly_build)
 
@@ -366,8 +423,10 @@ for (kz in names(laender)) {
   d9b <- as.data.frame(plotly::plotly_data(p9[[2]]))
   d9b <- d9b[!duplicated(d9b$value), !names(d9b) %in% c("beruf_num", "group_text", "group_col", "XX", "YY"), drop = FALSE]
   exportiere(p9[[2]], f9b, pfad, kz, 500, 700, datenspeziell = d9b)
+  }
 
 # 10 - Altergruppen Beschäftigte ----
+  if (soll("10")) {
   p10 <- plotly::plotly_build(argument_demografie(r))|>
     plotly::layout(
       font  = list(size = 16),
@@ -388,7 +447,7 @@ for (kz in names(laender)) {
 
   exportiere(p10, f10, pfad, kz, 1000, 600)
 
-}
+}}
 
 # Einmalige Grafiken ----
 
