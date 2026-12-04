@@ -89,7 +89,7 @@ kurse_einstieg_comparison <- function(r,
     group <- "fachbereich"
     titel <- paste0("Anteil von MINT-Belegungen in der Schule", praep, regio, " (", timerange,")")
     color <- c("#b16fab", "#efe8e6")
-    quelle <- "Quelle der Daten: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+    quelle <- "Quelle der Daten: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
 
 
     out <- balkenbuilder_plotly(df=df1, x=x, y=y, titel=titel, orientation = "h",percent=TRUE, group=group, color=color,
@@ -119,7 +119,7 @@ kurse_einstieg_comparison <- function(r,
     group <- "fachbereich"
     titel <- paste0("Anteil von MINT-Belegungen in der Schule", praep, regio, " (", timerange,")")
     color <- c("#b16fab", "#efe8e6")
-    quelle <- "Quelle der Daten: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+    quelle <- "Quelle der Daten: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
 
 
     out <- balkenbuilder_plotly(df=df1, x=x, y=y, titel=titel, orientation = "h",percent=FALSE, group=group, color=color,
@@ -233,7 +233,7 @@ kurse_verlauf_single <- function(r) {
 
     color <- c("#b16fab", "#154194","#66cbaf")
 
-    quelle <- "Quelle der Daten: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+    quelle <- "Quelle der Daten: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
     out <- linebuilder_plotly(df, titel, x = "jahr", y = "prop", group = "indikator", color = color, quelle = quelle)
 
   } else if (absolut_selector=="Anzahl") {
@@ -256,7 +256,7 @@ kurse_verlauf_single <- function(r) {
 
     format <- ",d"
     color <- c("#b16fab", "#154194","#66cbaf")
-    quelle <- "Quelle der Daten: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+    quelle <- "Quelle der Daten: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
     out <- linebuilder_plotly(df, titel, x = "jahr", y = "wert", group = "indikator",
                               format = format, color = color, quelle = quelle)
 
@@ -374,7 +374,7 @@ kurse_mint_map <- function(r) {
       color <- c("#b16fab", "#154194","#66cbaf", "#fbbf24", "#8893a7", "#ee7775", "#9d7265", "#35bd97", "#5d335a",
                  "#bfc6d3", "#5f94f9", "#B45309", "#007655", "#fde68a", "#dc2626", "#d4c1bb", "#d0a9cd", "#fca5a5")
 
-      quelle <- "Quelle der Daten: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+      quelle <- "Quelle der Daten: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
       out <- linebuilder_plotly(df, titel, x = "jahr", y = "wert", group = "region", color = color, quelle = quelle)
 
     } else if(absolut_selector =="Anzahl"){
@@ -412,7 +412,7 @@ kurse_mint_map <- function(r) {
       format <-  ",d"
       color <- c("#b16fab", "#154194","#66cbaf", "#fbbf24", "#8893a7", "#ee7775", "#9d7265", "#35bd97", "#5d335a",
                  "#bfc6d3", "#5f94f9", "#B45309", "#007655", "#fde68a", "#dc2626", "#d4c1bb", "#d0a9cd", "#fca5a5")
-      quelle <- "Quelle der Daten: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+      quelle <- "Quelle der Daten: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
       out <- linebuilder_plotly(df, titel, x = "jahr", y = "wert", group = "region",
                                 format = format, color = color, quelle = quelle)
     }
@@ -470,7 +470,7 @@ kurse_mint_map <- function(r) {
         )
       )
     titel <- paste0("Anteil von ", help_title, "<br> an allen Grundkursbelegungen ", "(",timerange, ")")
-    quelle <- "Quelle: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+    quelle <- "Quelle: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
     map1 <- mapbuilder_plotly(df = df1,
                       value_col = "prop",
                       titel = titel,
@@ -486,7 +486,7 @@ kurse_mint_map <- function(r) {
         )
       )
     titel <- paste0("Anteil von ", help_title, "<br> an allen Leistungskursbelegungen ", "(",timerange, ")")
-    quelle <- "Quelle: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+    quelle <- "Quelle: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
     map2 <- mapbuilder_plotly(df = df2,
                               value_col = "prop",
                               titel = titel,
@@ -608,7 +608,7 @@ kurse_waffle_mint <- function(r) {
 
     color <- as.character(df$color)
 
-    quelle <- "Quelle der Daten: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+    quelle <- "Quelle der Daten: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
 
     out <- piebuilder_plotly(df, titel, x = "fachbereich", y = "proportion",
                       color = color, quelle = quelle)
@@ -754,7 +754,7 @@ kurse_waffle_mint <- function(r) {
       x <- "fachbereich"
       y <- "proportion"
 
-      quelle <- "Quelle der Daten: KMK, 2025, alle auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+      quelle <- "Quelle der Daten: KMK, 2026, alle auf Anfrage, eigene Berechnungen durch MINTvernetzt."
 
 
       out <- balkenbuilder_plotly(df=df, x=x, y=y, titel=titel, orientation = "h", group=NULL, color=color_fach,
@@ -783,7 +783,7 @@ kurse_waffle_mint <- function(r) {
       x <- "fachbereich"
       y <- "wert"
 
-      quelle <- "Quelle der Daten: KMK, 2025, alle auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+      quelle <- "Quelle der Daten: KMK, 2026, alle auf Anfrage, eigene Berechnungen durch MINTvernetzt."
 
 
       out <- balkenbuilder_plotly(df=df, x=x, y=y, titel=titel, orientation = "h", group=NULL, color=color_fach,
@@ -910,7 +910,7 @@ kurse_verlauf_subjects_bl <- function(r) {
       dplyr::filter(selector == "In Prozent")
 
     # plot
-    quelle <- "Quelle der Daten: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+    quelle <- "Quelle der Daten: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
     titel <- ifelse(states == "Saarland",
                     paste0("Anteil einzelner Fächer an den ", kurs_help, " im ", states),
                     paste0("Anteil einzelner Fächer an den ", kurs_help, " in ", states))
@@ -936,7 +936,7 @@ kurse_verlauf_subjects_bl <- function(r) {
 
     df <- df[with(df, order(region, jahr, decreasing = FALSE)), ]
 
-    quelle2 <- "Quelle der Daten: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+    quelle2 <- "Quelle der Daten: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
     titel <- ifelse(states == "Saarland",
                     paste0("Anzahl der ", kurs_help, " in einzelnen Fächern im ", states),
                     paste0("Anzahl der ", kurs_help, " in einzelnen Fächern in ", states))
@@ -1048,7 +1048,7 @@ kurse_map <- function(r) {
       )
     titel <- paste0("Anteil von ", help_title, "<br> an allen Grundkursbelegungen ", "(",timerange, ")")
     maxcolor <- col
-    quelle <- "Quelle: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+    quelle <- "Quelle: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
     map1 <- mapbuilder_plotly(df = df1,
                               value_col = "prop",
                               maxcolor = col,
@@ -1066,7 +1066,7 @@ kurse_map <- function(r) {
       )
     titel <- paste0("Anteil von ", help_title, "<br> an allen Leistungskursbelegungen ", "(",timerange, ")")
     maxcolor <- col
-    quelle <- "Quelle: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+    quelle <- "Quelle: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
     map2 <- mapbuilder_plotly(df = df2,
                               value_col = "prop",
                               maxcolor = col,
@@ -1171,7 +1171,7 @@ kurse_map <- function(r) {
       )
     color <- c("#b16fab", "#154194","#66cbaf", "#fbbf24", "#8893a7", "#ee7775", "#9d7265", "#35bd97", "#5d335a",
                "#bfc6d3", "#5f94f9", "#B45309", "#007655", "#fde68a", "#dc2626", "#d4c1bb", "#d0a9cd", "#fca5a5")
-    quelle <- "Quelle der Daten: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+    quelle <- "Quelle der Daten: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
 
     out <- linebuilder_plotly(df, titel, x = "jahr", y = "wert", group = "region",
                               color = color, quelle = quelle)
@@ -1208,7 +1208,7 @@ kurse_map <- function(r) {
       format <-  ",d"
       color <- c("#b16fab", "#154194","#66cbaf", "#fbbf24", "#8893a7", "#ee7775", "#9d7265", "#35bd97", "#5d335a",
                  "#bfc6d3", "#5f94f9", "#B45309", "#007655", "#fde68a", "#dc2626", "#d4c1bb", "#d0a9cd", "#fca5a5")
-      quelle <- "Quelle der Daten: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+      quelle <- "Quelle der Daten: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
       out <- linebuilder_plotly(df, titel, x = "jahr", y = "wert", group = "region",
                                 format = format, color = color, quelle = quelle)
     }
@@ -1325,7 +1325,7 @@ kurse_map <- function(r) {
     x <- "region"
     y <- "proportion"
 
-    quelle <- "Quelle der Daten: KMK, 2025, alle auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+    quelle <- "Quelle der Daten: KMK, 2026, alle auf Anfrage, eigene Berechnungen durch MINTvernetzt."
 
 
     out <- balkenbuilder_plotly(df=df, x=x, y=y, titel=titel, orientation = "h", group=NULL, color=color,
@@ -1374,7 +1374,7 @@ kurse_map <- function(r) {
     x <- "region"
     y <- "wert"
 
-    quelle <- "Quelle der Daten: KMK, 2025, alle auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+    quelle <- "Quelle der Daten: KMK, 2026, alle auf Anfrage, eigene Berechnungen durch MINTvernetzt."
 
 
     out <- balkenbuilder_plotly(df=df, x=x, y=y, titel=titel, orientation = "h", group=NULL, color=color,
@@ -1487,7 +1487,7 @@ kurse_comparison_gender <- function(r,
     )
 
     quelle_js <- jsonlite::toJSON(
-      "Quelle der Daten: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt.",
+      "Quelle der Daten: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt.",
       auto_unbox = TRUE
     )
 
@@ -1551,7 +1551,7 @@ kurse_comparison_gender <- function(r,
         ),
         annotations = list(
           list(
-            text = "Quelle der Daten: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt.",
+            text = "Quelle der Daten: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt.",
             xref = "paper", yref = "paper",
             x = 0, y = -0.18,
             xanchor = "left", yanchor = "top",
@@ -1733,7 +1733,7 @@ kurse_comparison_gender <- function(r,
           )
         )
 
-      quelle <- "Quelle: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+      quelle <- "Quelle: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
       color <- c("Mädchen" = "#154194" , "Jungen" = "#efe8e6")
 
       out <- piebuilder_plotly(df1, titel, x = "anzeige_geschlecht", y = "proportion",
@@ -1784,7 +1784,7 @@ kurse_comparison_gender <- function(r,
       group <- "anzeige_geschlecht"
       titel <- paste0("Anteil von MINT-Belegungen in der Schule", praep, regio, " (", timerange,")")
       color <- c("Mädchen" = "#154194" , "Jungen" = "#efe8e6")
-      quelle <- "Quelle der Daten: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+      quelle <- "Quelle der Daten: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
 
 
       out <- balkenbuilder_plotly(df=df1, x=x, y=y, titel=titel, orientation = "h",percent=TRUE, group=group, color=color,
@@ -1825,7 +1825,7 @@ kurse_comparison_gender <- function(r,
       group <- "anzeige_geschlecht"
 
       color <- c("Mädchen" = "#154194" , "Jungen" = "#efe8e6")
-      quelle <- "Quelle der Daten: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+      quelle <- "Quelle der Daten: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
 
 
       out <- balkenbuilder_plotly(df=df1, x=x, y=y, titel=titel, orientation = "h",percent=TRUE, group=group, color=color,
@@ -1889,7 +1889,7 @@ kurse_verlauf_gender <- function(r){
       )
     format <-  ",d"
     color <- colors_mint_vernetzt$general
-    quelle <- "Quelle der Daten: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+    quelle <- "Quelle der Daten: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
     out <- linebuilder_plotly(df, titel, x = "jahr", y = "wert", group = "indikator",
                        format = format, color = color, quelle = quelle)
 
@@ -1925,7 +1925,7 @@ kurse_verlauf_gender <- function(r){
         )
       )
     color <- colors_mint_vernetzt$general
-    quelle <- "Quelle der Daten: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+    quelle <- "Quelle der Daten: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
     out <- linebuilder_plotly(df, titel, x = "jahr", y = "proportion", group = "indikator",
                        color = color, quelle = quelle)
 
@@ -2025,7 +2025,7 @@ kurse_wahl <- function(r,
         )
 
 
-      quelle <- "Quelle: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+      quelle <- "Quelle: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
 
 
 
@@ -2101,7 +2101,7 @@ kurse_wahl <- function(r,
         )
 
 
-      quelle <- "Quelle: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+      quelle <- "Quelle: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
 
       out1 <- piebuilder_plotly(df, titel, x = "fachbereich", y = "proportion",
                                color=color_fach, quelle=quelle, subtitel = subtitel)
@@ -2190,7 +2190,7 @@ kurse_wahl <- function(r,
       )
     titel <- paste0(help_kurs, "belegungen von Mädchen in ", help_title, " (", timerange, ")")
     maxcolor <- as.character(color_fach[subjects])
-    quelle <- "Quelle: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+    quelle <- "Quelle: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
     out1 <- mapbuilder_plotly(df = df1,
                               value_col = "prop",
                               maxcolor = maxcolor,
@@ -2212,7 +2212,7 @@ kurse_wahl <- function(r,
         )
       titel <- paste0(help_kurs, "belegungen von Jungen in ", help_title," (", timerange, ")")
       maxcolor <- as.character(color_fach[subjects])
-      quelle <- "Quelle: KMK, 2025, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
+      quelle <- "Quelle: KMK, 2026, auf Anfrage, eigene Berechnungen durch MINTvernetzt."
       out2 <- mapbuilder_plotly(df = df2,
                                 value_col = "prop",
                                 maxcolor = maxcolor,

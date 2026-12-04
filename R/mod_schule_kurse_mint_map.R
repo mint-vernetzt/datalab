@@ -40,8 +40,8 @@ mod_schule_kurse_mint_map_ui <- function(id){
                      shinyWidgets::sliderTextInput(
                        inputId = ns("date_mint_map"),
                        label = NULL,
-                       choices = 2013:2024,
-                       selected = 2024
+                       choices = 2013:2025,
+                       selected = 2025
                        ),
 
                      br(),
