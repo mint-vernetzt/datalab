@@ -295,7 +295,7 @@ mod_beruf_arbeitsmarkt_ui <- function(id){
         - um 268.960. Das spricht dafür, dass zwar mehr Frauen, aber auch mehr Menschen insgesamt in MINT-Berufen arbeiten."),
         p("Manche MINT-Ausbildungen sind bei Frauen besonders beliebt.
           2025 waren die Top-Ausbildungsberufe mit den meisten neuen weiblichen Azubis
-          Augenoptiker:in,  Kfz-Mechatroniker:in und Mediengestalter:in.")
+          Augenoptiker:in,  Kfz-Mechatroniker:in und Bauzeichner:in.")
         ),
         column(
           width = 12,

@@ -409,7 +409,7 @@ mod_schule_kurse_ui <- function(id){
 
                                   )
                          ),
-                         tabPanel("Leistungsschwäche im Zeitverlauf", br(),
+                         tabPanel("Anteil leistungsschwacher Schüler:innen im Zeitverlauf", br(),
 
                                   tags$head(tags$style(".butt{background-color:#FFFFFF;} .butt{color: #000000;}
                                            .butt{border-color:#FFFFFF;} .butt{float: right;} .butt:hover{background-color: #FFFFFF; border-color:#FFFFFF}")),
@@ -445,6 +445,11 @@ mod_schule_kurse_ui <- function(id){
                                                        content = paste0("Mit Zuwanderungsgeschichte = Kinder, die selbst oder deren beider Eltern nach Deutschland zugewandert sind. <br> Ohne Zuwanderungsgeschichte = Kinder, deren beider Eltern in Deutschland geboren wurden.", "<br> <br> Bildungskapital = Ressourcen, Kinder durch (kulturelle) Bildung zu fördern, und Indikator für den sozialen Status der Eltern. Erfasst wurde das Bildungskapital durch die Anzahl an Büchern im Haushalt (hoch = mehr als 100 Bücher zuhause).", "<br><br>sozialer Status = die soziale Position der Eltern. Hier wurden sozialer Status und Anforderungen der Berufe betrachtet. <br> Ab 2024 wird nur noch das Bildungskapital berichtet."),
                                                        placement = "top",
                                                        trigger = "hover"),
+                                    tags$p(
+                                      style = "font-style: italic;font-size: 12px",
+                                      "Klicken Sie in der Legende auf einen Datensatz, um diesen auszublenden."
+                                    ),
+                                    br(),
                                     tags$a(paste0("Definition der Begriffe"), icon("info-circle"), id = "def_schule_kompetenz_2"),
                                     br(),
                                     br(),
@@ -469,7 +474,7 @@ mod_schule_kurse_ui <- function(id){
                                     shinycssloaders::withSpinner(plotly::plotlyOutput(ns("plot_iqb_fragebogen"), height = "500px"),
                                                                  color = "#154194"),
                                     shinyBS::bsPopover(id="h_schule_kompetenz_3", title = "",
-                                                       content = paste0("Das Interesse und die Einschätzung der eigenen Fähigkeiten (fachspezifisches Selbstkonzept) wurden durch mehrere Fragen auf einer Skala von 1 bis 4 erfasst. Es werden Gruppenmittelwerte berichtet.", "<br> <br> Gesamte realisierte Stichprobengröße:", "<br> 2024: 1.556 Schulen mit N = 48.279 Schüler:innen", "<br> 2021: 1.464 Schulen mit N = 26.844 Schüler:innen", "<br> 2016: 1.508 Schulen mit N = 29.259 Schüler:innen", "<br> 2011: 1.349 Schulen mit N = 27.081 Schüler:innen"),
+                                                       content = paste0("Es liegen keine Daten für das Saarland vor.", "<br><br>", "Das Interesse und die Einschätzung der eigenen Fähigkeiten (fachspezifisches Selbstkonzept) wurden durch mehrere Fragen auf einer Skala von 1 bis 4 erfasst. Es werden Gruppenmittelwerte berichtet.", "<br> <br> Gesamte realisierte Stichprobengröße:", "<br> 2024: 1.556 Schulen mit N = 48.279 Schüler:innen", "<br> 2021: 1.464 Schulen mit N = 26.844 Schüler:innen", "<br> 2016: 1.508 Schulen mit N = 29.259 Schüler:innen", "<br> 2011: 1.349 Schulen mit N = 27.081 Schüler:innen"),
                                                        placement = "top",
                                                        trigger = "hover"),
                                     tags$a(paste0("Hinweis zu den Daten und zur Stichprobengröße"), icon("info-circle"), id = "h_schule_kompetenz_3")
