@@ -374,6 +374,23 @@ data <- rbind( data_LK_D     ,
                data_GK_TH
 )
 
+### 2025 ------
+library(DBI)
+
+pfad <- paste0("C:/Users/mis/OneDrive - Stifterverband/Dateiablage - MINTvernetzt (SV)/MINTv_SV_AP7 MINT-DataLab/02 Datenmaterial/01_Rohdaten/02_Alle Daten/")
+
+pfad25 <- paste0(pfad, "KMK027_Aus_Kurse_2025.xlsx")   # gleicher Pfad wie bisher
+laender <- c("D","BW","BY","BE","BB","HB","HH","HE","MV","NI","NW","RP",
+             "SL","SN","ST","SH","TH")
+
+
+# nur 2025 einlesen (GK + LK)
+data <- do.call(rbind, lapply(laender, function(bl) {
+  rbind(read_data(pfad25, bl, 2025, "Leistungskurse"),
+        read_data(pfad25, bl, 2025, "Grundkurse"))
+}))
+
+
 ## Datensatz in gewünschte From bringe -------------------------------------
 
 # Bundesländer benennen
@@ -538,12 +555,15 @@ kurse <- kurse %>%
 library(DBI)
 con <- dbConnect(duckdb::duckdb(), "data/mint_db.duckdb")
 data_z <- dbGetQuery(con, "SELECT * FROM kurse")
-dbDisconnect(con, shutdown = TRUE)
 
 #neue Daten anhängen
 kurse <- rbind(data_z, kurse)
-
 save(kurse, file="kurse.rda")
+
+dbWriteTable(con, "kurse", kurse, append = FALSE, overwrite = TRUE)
+
+dbDisconnect(con, shutdown= TRUE)
+
 
 
 

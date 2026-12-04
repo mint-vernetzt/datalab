@@ -88,12 +88,12 @@ mod_studium_studienzahl_ui <- function(id){
         width = 12,
         column(
           width = 8,
-        p("Im Jahr 2024 studieren 37 % MINT-Fächer, 63 % Fächer aus anderen Bereichen.
+        p("Im Jahr 2025 studieren 37 % MINT-Fächer, 63 % Fächer aus anderen Bereichen.
         Bei den Studienanfänger:innen ist der Anteil derer, die MINT studieren, bei 38 %.
           Unter den Absolvent:innen haben 36 % ein MINT-Studium abgeschlossen."),
         p("Die Zahl an MINT-Studierenden hat sich in den letzten zehn Jahren nur leicht verändert,
-          von 1.035.841 im Jahr 2014 auf 1.046.556 im Jahr 2024. Der MINT-Anteil unter Studienanfänger:innen
-          ist lange konstant gesunken und steigt seit 2021 wieder leicht, von 36,5 % (2021) auf 38 % (2024).")
+          von 1.058.127 im Jahr 2015 auf 1.046.066 im Jahr 2025. Der MINT-Anteil unter Studienanfänger:innen
+          schwankt. Zwischen 2015 und 2021 ist er lange gesunken von 38,9 % auf 36,5 % stieg dann bis 2024 auf 38% und liegt zuletzt 2025 bei 37,5 %.")
         ),
         column(
           width = 12,
@@ -191,7 +191,7 @@ mod_studium_studienzahl_ui <- function(id){
           weiter an. In den letzten zehn Jahren kamen 72.000 Studierende dazu.
           Währenddessen nehmen die Studierendenzahlen in anderen Ingenieurwissenschaften ab.
           Vor zehn Jahren gab es noch 554.000 Studierende in den Ingenieurwissenschaften,
-          2024 sind es nur noch 480.000.
+          2025 sind es nur noch 479.000.
           In Mathematik/Naturwissenschaften sind die Zahlen in den letzten Jahren stabil.")
           ),
         column(
@@ -277,12 +277,12 @@ mod_studium_studienzahl_ui <- function(id){
         p("Der Frauenanteil in MINT-Studienfächern liegt bei nur 33 %.
         Im Vergleich dazu: Betrachtet man alle \"Nicht-MINT\"-Studienbereiche zusammen,
         ist der Frauenanteil bei mehr als der Hälfte. Doch in den letzten zehn Jahren gab es eine leichte Positiventwicklung.
-        Der Frauenanteil nahm von etwa 29 % auf 33 % zu."),
+        Der Frauenanteil nahm von etwa 30 % auf 35 % zu."),
         p("Es gibt auch MINT-Fachbereiche, in denen es ganz anders aussieht. In Pharmazie oder auch Biologie studieren mehr Frauen als Männer.
         Den geringsten Frauenanteil gibt es in Verkehrstechnik/Nautik und Elektrotechnik/Informationstechnik.
         Wechselt man die Perspektive und blickt auf die Gruppe der Studentinnen,
           wird die unterschiedliche Attraktivität des MINT-Studiums für Frauen vs.
-          Männer nochmal deutlich: Von allen Studentinnen wählen nur 23 % MINT.
+          Männer nochmal deutlich: Von allen Studentinnen wählen nur 24 % MINT.
           Bei den Studenten sind es die Hälfte.")
         ),
         column(
@@ -407,10 +407,10 @@ mod_studium_studienzahl_ui <- function(id){
                width = 8,
              p("Deutschland ist bei internationalen Studierenden beliebt.
              Und ihre Zahl ist in den letzten zehn Jahren stark gestiegen: von rund 117.000
-             auf rund 219.000 internationale Studierende allein in MINT.
-             Damit machen sie 2024 21 % der MINT-Studierenden aus."),
+             auf rund 236.000 internationale Studierende allein in MINT.
+             Damit machen sie 2025 22,5 % der MINT-Studierenden aus."),
             p("Vergleicht man die Fachbereiche, studieren internationale Studierende besonders oft MINT-Fächer.
-              Etwa 172.000 von ihnen studieren Ingenieurswissenschaften/Informatik,
+              Etwa 186.000 von ihnen studieren Ingenieurswissenschaften/Informatik,
               gefolgt von rund 102.000 in Rechts-, Wirtschafts- und Sozialwissenschaften und rund 48.000 in
               Mathematik/Naturwissenschaften.")
             ),

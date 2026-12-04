@@ -22,8 +22,8 @@ mod_schule_kurse_einstieg_comparison_ui <- function(id){
     shinyWidgets::sliderTextInput(
       inputId = ns("date_kurse_einstieg_comparison"),
       label = NULL,
-      choices = 2013:2024,
-      selected = 2024
+      choices = 2013:2025,
+      selected = 2025
     ),
     p("Region:"),
     shinyWidgets::pickerInput(

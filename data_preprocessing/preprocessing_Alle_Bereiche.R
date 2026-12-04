@@ -12,7 +12,8 @@ studierende_detailliert <- DBI::dbGetQuery(con,
                                            "SELECT * FROM studierende_detailliert")
 arbeitsmarkt_detail <- DBI::dbGetQuery(con,
                                        "SELECT * FROM arbeitsmarkt_detail")
-#zentral <- DBI::dbGetQuery(con,"SELECT * FROM zentral")
+
+zentral1 <- DBI::dbGetQuery(con,"SELECT * FROM zentral")
 
 #
 # Schule
@@ -21,7 +22,8 @@ data_schule <-kurse %>%
   #rename(jahr=Jahr)%>%
   mutate(across(jahr, ~ as.numeric(.)))%>%
   rename(geschlecht=anzeige_geschlecht) %>%
-  filter(fachbereich %in% c("Alle Fächer", "MINT", "andere Fächer"),
+  filter(jahr == 2025,
+         fachbereich %in% c("Alle Fächer", "MINT", "andere Fächer"),
          indikator == "Leistungskurse")
 duplikate <- data_schule %>%
   janitor::get_dupes()
@@ -74,7 +76,10 @@ data_studierende$fachbereich[data_studierende$fachbereich == "Gesamt"] <- "Alle"
 
 zentral <- bind_rows(data_schule,  data_arbeitsmarkt,  data_studierende)
 
+zentral <- rbind(data_schule, zentral1)
+
 setwd("C:/Users/kbr/OneDrive - Stifterverband/MINTvernetzt (SV)/MINTv_SV_AP7 MINT-DataLab/02 Datenmaterial/02_data/data/")
+
 save(zentral, file = "zentral.rda")
 
 setwd("~/datalab2")
