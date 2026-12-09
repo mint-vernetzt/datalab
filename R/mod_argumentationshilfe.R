@@ -225,7 +225,7 @@ mod_argumentation_ui <- function(id){
       width = 12,
       style = "margin-top: 40px;",
 
-      p("Erste Datengrundlage für Ihre Analyse",
+      p("Erste Datengrundlage für Ihre Analyse:",
         style =
           "margin-left: 20px;
          color: #154194;
