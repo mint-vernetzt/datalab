@@ -99,7 +99,12 @@ mod_argumentation_ui <- function(id){
       width = 12,
       h2("Datenanalyse mit KI: Einfach und individuell eigene Analysen erstellen", #Schnellstart: So analysieren Sie Daten mit dem MINT-DataLab-GPT, Catchy-Intro
          style = "margin-top: 30px;"),
-      p("Unsere Angebote für einfaches Arbeiten mit MINT-Daten:"),
+      p("Unsere KI-Angebote für einfaches Arbeiten mit MINT-Daten:",
+        style =
+          "margin-left: 20px;
+         color: #154194;
+         font-weight: bold;
+        "),
 
 
     # Row mit Workflow
@@ -111,30 +116,14 @@ mod_argumentation_ui <- function(id){
         strong("1. Prompts für eigene Datenanalysen",
                style = "margin-left:40px;"),
 
-        # actionButton(
-        #   inputId = ns("show_workflow"),
-        #   class = "btn btn-primary",
-        #   style = "font-weight:500;
-        #                     padding:10px 14px;
-        #                     background-color:#B16FAB30;
-        #                     border:1px solid #B16FAB70;
-        #                     border-radius:8px;
-        #                     display:inline-block;
-        #                     list-style:none;
-        #                     width: 230px;
-        #                     margin-bottom: 20px;
-        #                     margin-left: 40px;
-        #                     margin-top: 15px;",
-        #   "💡 Workflow anzeigen"
-        # )
         tags$a(
           href = "www/prompt_workflow.pdf",
           class = "btn btn-primary",
           target = "_blank",
           style ="font-weight:500;
                              padding:10px 14px;
-                             background-color:#B16FAB30;
-                            border:1px solid #B16FAB70;
+                             background-color:#66CBAF70;
+                            border:1px solid #66CBAF;
                             border-radius:8px;
                              display:inline-block;
                             list-style:none;
@@ -155,7 +144,7 @@ mod_argumentation_ui <- function(id){
       )
     ),
 
-   # Row mit MINT-DL-GPT
+   # Row zu KI-Agent bauen
     column(
       width = 12,
       column(
@@ -164,27 +153,46 @@ mod_argumentation_ui <- function(id){
           style = "display: flex; flex-direction: column;
                   align-items: flex-start; justify-content: flex-start;",
           tags$strong(
-            "2. MINT-DataLab-GPT:",
+            "2. Eigenen Agenten bauen:",
             style = "margin: 20px 0px 0px 40px"
           ),
-          class = "linked-image",
-          style = "flex: 0 0 20%;",
-          tags$a(
-            href = "https://chatgpt.com/g/g-67e4f41fd91881919a753f4309194bf7-mint-datalab-gpt",
-            target = "_blank",
-            tags$img(
-              src = "www/Bild_MINT-DataLab-GPT.png",
-              alt = "MINT-DataLab-GPT Symbolbild",
-              style = "max-width: 28%; height: auto; cursor: pointer;
-                          margin: 10px 0px 0px 50px; border-radius: 10px;"
+          tags$div(
+            style = "display: flex; flex-direction: row;
+                  align-items: flex-start; justify-content: flex-start;",
+            div(
+              style = "display: flex; flex-direction: column;",
+              tags$a(
+                href = "www/Funktionsprompt_MINT-DataLab-Assistenz.pdf",
+                target = "_blank",
+                img(
+                  src = "www/Bild_Prompt.png",
+                  alt = "Symbolbild Dokument mit Text",
+                  style = "max-width: 48%; height: auto; cursor: pointer;
+                            margin: 20px 0px 0px 20px; border-radius: 10px;"
+                )
+              ),
+
+              tags$strong("Funktionsprompt", style = "font-size: 14px; margin: 10px 0px 0px 30px;"),
+              p("Kopieren und einfügen", style = "font-size: 14px; margin: 0px 0px 0px 30px;")
+            ),
+
+            div(
+              style = "display: flex; flex-direction: column;",
+              tags$a(
+                href = "www/Wissen_KI_Agent.zip",
+                download = NA,
+                tags$img(
+                  src = "www/Bild_Wissen.png",
+                  alt = "Symbolbild Datei-Folder",
+                  style = "max-width: 48%; height: auto; cursor: pointer;
+                              margin: 20px 0px 0px 30px; border-radius: 10px;"
+                )
+              ),
+
+              tags$strong("Wissen", style = "font-size: 14px; margin: 10px 0px 0px 30px;"),
+              p("Dateien ergänzen", style = "font-size: 14px; margin: 0px 0px 0px 30px;")
             )
           )
-        ),
-        tags$a(
-          href = "https://chatgpt.com/g/g-67e4f41fd91881919a753f4309194bf7-mint-datalab-gpt",
-          target = "_blank",
-          p("Link MINT-DataLab-GPT", style = "text-decoration: underline; color: #b16fab;
-                  margin-left: 60px;")
         )
       ),
 
@@ -193,10 +201,11 @@ mod_argumentation_ui <- function(id){
         style = "margin-top: 20px",
 
 
-        p("Mithilfe unseres Custom-GPTs schnell und einfach
-                    ganze Berichte und Argumentationsketten erstellen."),
+        p("Sie wollen schnell und einfach
+                    datenbasierte Berichte und Argumentationsketten erstellen?
+          Kopieren Sie den Funktionprompt und Hintergrundwissen in einen offenen KI-Chat oder
+          legen Sie einen eigenen spezialisierten Chatbot an, den Sie wiederholt nutzen können."),
 
-        strong("Der Chatbot unterstützt konkret in drei Situationen:"),
         tags$ol(
           tags$li("Er hilft, Daten zu interpretieren"),
           tags$li("Er argumentiert für Ihr Projekt oder Thema"),
@@ -208,15 +217,15 @@ mod_argumentation_ui <- function(id){
    ),
 
 
-  ## 5 Schritte ----
+  ## Datengrundlage ----
 
   fluidRow(
 
     column(
       width = 12,
-      style = "margin-top: 30px;",
+      style = "margin-top: 40px;",
 
-      p("MINT-DataLab-GPT: In Fünf Schritten zur eigenen Datenanalyse",
+      p("Erste Datengrundlage für Ihre Analyse:",
         style =
           "margin-left: 20px;
          color: #154194;
@@ -378,174 +387,20 @@ mod_argumentation_ui <- function(id){
                 "3. Laden Sie die Datengrundlage herunter.")),
 
        column(
-         width = 3,
+         width = 5,
          div(
            #style = "margin-left: 30px;",
            shiny::downloadButton(style = "margin-top: 10px; margin-bottom: 5px;",
                           outputId = ns("download_txt"),
                           label = "   Daten herunterladen",
-                          class = "rosa-button")
-         )
-       ),
+                          class = "rosa-button"),
+           actionButton(
+             ns("download_all_png_client"),
+             label = tagList(icon("download"), "Grafiken herunterladen (ZIP)",),
+             class = "rosa-button")
 
-       column(
-         width = 5,  # Text in der linken Spalte
-
-         p(
-           "Als Basis für den Datenbericht sowie die datenbasierte Argumentation
-      haben wir fünf Statistiken aus dem MINT-DataLab ausgewählt."),
-         p("Das heruntergeladene txt.-Dokument Kopieren Sie in den Chat des MINT-DataLab-GPT oder
-      hängen die Datei an.")
-
-       ),
-
-
-       column(
-         width = 4,
-         div(style = "margin-left: 30px;",
-             p(
-               tags$a(href = "#daten_grafiken",
-                      style = "color: #000000; text-decoration: underline;",
-                      "→ Die in dem Download enthaltenen Daten sind in den interaktiven Grafiken weiter unten auf dieser Seite dargestellt."))
-         )
-       )
-   )
- ),
-
-         # 4. MINT-DataLab-GPT ----
-
- div(
-   style = "display:flex; align-items:flex-start; margin-top:40px;",
-
-   # Bild
-   div(
-     style = "margin: 0px 25px 20px 10px;",
-     img(
-       src = "www/gpt_schritt_3.png",
-       class = "img-responsive",
-       alt = "Symbol custom GPT",
-       style = "
-display:block;
-margin-top:10px;
-border:2px solid #B16FAB;
-border-radius:15px;
-max-width:100px;"
-     )
-   ),
-
-   # Text + GPT-Absprung/Prompts
-   div(
-
-     p(strong(style = "text-align: left; font-size: 18px; margin-bottom: 15px;
-         margin-left: 15px;",
-              "4. Wechseln Sie zum MINT-DataLab-GPT und befolgen Sie unseren Prompt-Workflow.")
-             ),
-
-             column(
-               width = 3,
-               div(
-                 #style = "margin-left: 30px;",
-                 actionButton(label = tagList(icon("arrow-up-right-from-square"), "    Zum MINT-DataLab-GPT"),
-                              inputId = "GPT_link",
-                              onclick = 'window.open("https://chatgpt.com/g/g-67e4f41fd91881919a753f4309194bf7-mint-datalab-gpt", "_blank");',
-                              class = "rosa-button",
-                              style = "margin-top: 10px;")
-               ),
-               div(
-              #    actionButton(
-              #      style = "
-              # cursor:pointer;
-              # font-weight:500;
-              # padding:10px 14px;
-              # background-color:#B16FAB30;
-              # border:1px solid #B16FAB70;
-              # border-radius:8px;
-              # display:inline-block;
-              # list-style:none;
-              # width: 230px;
-              # margin-bottom: 20px;
-              # ",
-              #      inputId = ns("funktionsprompt"),
-              #      label = " Funktionsprompt für andere KIs",
-              #    )
-                 tags$a(
-                   href = "www/Funktionsprompt_MINT_DL_GPT.pdf",
-                   class = "btn btn-primary",
-                   target = "_blank",
-                   style = "
-              cursor:pointer;
-              font-weight:500;
-              padding:10px 14px;
-              background-color:#B16FAB30;
-              border:1px solid #B16FAB70;
-              border-radius:8px;
-              display:inline-block;
-              list-style:none;
-              width: 230px;
-              margin-bottom: 20px;
-              color: black;
-              ",
-                   "Funktionsprompt für andere KIs"
-                 )
-               ),
-             ),
-             column(
-               width = 5,  # Text in der linken Spalte
-
-               div(
-                 p( "Sobald Sie auf den Link zum MINT-DataLab-GPT klicken,
-             öffnet sich ein Chatfenster in ChatGPT."),
-
-                 p("Wollen Sie in einer anderen KI-Umgebung arbeiten? Nutzen Sie unseren Funktionsprompt. Als
-            zusätzliches Wissen nutzt der MINT-DataLab-GPT die Kurzanalysen des MINT-DataLabs."),
-               )
-             )
-           )
          ),
-
-         # 5. Grafiken ----
-
-         div(
-           style = "display:flex; align-items:flex-start; margin-top:40px;",
-
-           # Bild
-           div(
-             style = "margin: 0px 25px 20px 10px;",
-             img(src='www/gpt_schritt_4.png',
-                 class = "img-responsive",
-                 alt = "Symbol Grafik-Download",
-                 style = "
-        display:block;
-        margin-top:10px;
-        border:2px solid #B16FAB;
-        border-radius:15px;
-        max-width:100px;"
-             )
-           ),
-
-           # Text + Dropdown rechts
-           div(
-
-             p(strong(style = "text-align: left; font-size: 18px; margin-left: 15px;",
-                      "5. Ergänzen Sie den KI-Bericht zur Veranschaulichung mit Grafiken.")
-             ),
-
-             column(
-               width = 3,
-               div(style = "display: flex; margin-right:10px; margin-top: 10px; width: 100%",
-                   actionButton(
-                     ns("download_all_png_client"),
-                     label = tagList(icon("download"), "Grafiken herunterladen (ZIP)",),
-                     class = "rosa-button"),
-               )
-             ),
-             column(
-               width = 5,
-               p(" Die passenden Grafiken zu dem Datenbündel können Sie hier herunterladen
-                  um Ihre Analyse damit zu ergänzen")
-             )
-           ) ,
-           tags$script(HTML(sprintf("
+         tags$script(HTML(sprintf("
             (function() {
               function dateStr(){ return new Date().toISOString().slice(0,10); }
 
@@ -655,7 +510,275 @@ max-width:100px;"
               }
             }, false);
             })();", ns("download_all_png_client"))))
+       ),
+
+       column(
+         width = 5,  # Text in der linken Spalte
+
+         p(
+           "Als Basis für den Datenbericht sowie die datenbasierte Argumentation
+      haben wir fünf Statistiken aus dem MINT-DataLab ausgewählt."),
+         p("Das heruntergeladene txt.-Dokument können Sie in einen beliebigen KI-Chat kopieren oder
+      hängen die Datei an.")
+
+       ),
+
+
+       column(
+         width = 6,
+         div(
+             p(
+               tags$a(href = "#daten_grafiken",
+                      style = "color: #000000; text-decoration: underline;",
+                      "→ Die in dem Download enthaltenen Daten sind in den interaktiven Grafiken weiter unten auf dieser Seite dargestellt."))
          )
+       )
+   )
+ ),
+
+         # 4. KI ----
+
+#  div(
+#    style = "display:flex; align-items:flex-start; margin-top:40px;",
+#
+#    # Bild
+#    div(
+#      style = "margin: 0px 25px 20px 10px;",
+#      img(
+#        src = "www/gpt_schritt_3.png",
+#        class = "img-responsive",
+#        alt = "Symbol custom GPT",
+#        style = "
+# display:block;
+# margin-top:10px;
+# border:2px solid #B16FAB;
+# border-radius:15px;
+# max-width:100px;"
+#      )
+#    ),
+#
+#    # Text + GPT-Absprung/Prompts
+#    div(
+#
+#      p(strong(style = "text-align: left; font-size: 18px; margin-bottom: 15px;
+#          margin-left: 15px;",
+#               "4. Wechseln Sie in den KI-Chat.")
+#              ),
+#
+#              column(
+#                width = 3,
+#                div(
+#                  #style = "margin-left: 30px;",
+#                  actionButton(label = tagList(icon("arrow-up-right-from-square"), "    In KI-Chat wechseln"),
+#                               inputId = "GPT_link",
+#                               onclick = 'window.open("https://chatgpt.com/", "_blank");',
+#                               class = "rosa-button",
+#                               style = "margin-top: 10px;")
+#                ),
+# #                div(
+#                  actionButton(
+#                    style = "
+#               cursor:pointer;
+#               font-weight:500;
+#               padding:10px 14px;
+#               background-color:#B16FAB30;
+#               border:1px solid #B16FAB70;
+#               border-radius:8px;
+#               display:inline-block;
+#               list-style:none;
+#               width: 230px;
+#               margin-bottom: 20px;
+#               ",
+#                    inputId = ns("funktionsprompt"),
+#                    label = " Funktionsprompt für andere KIs",
+#               #    )
+#                  tags$a(
+#                    href = "www/Funktionsprompt_MINT_DL_GPT.pdf",
+#                    class = "btn btn-primary",
+#                    target = "_blank",
+#                    style = "
+#               cursor:pointer;
+#               font-weight:500;
+#               padding:10px 14px;
+#               background-color:#B16FAB30;
+#               border:1px solid #B16FAB70;
+#               border-radius:8px;
+#               display:inline-block;
+#               list-style:none;
+#               width: 230px;
+#               margin-bottom: 20px;
+#               color: black;
+#               ",
+#                    "Funktionsprompt für andere KIs"
+#                  )
+#                ),
+#              ),
+#              column(
+#                width = 5,  # Text in der linken Spalte
+#
+#                div(
+#                  p( "Nutzen Sie unsere Prompt-Vorschläge, um Datenanalysen durchzuführen."),
+#
+#                  p("Wollen Sie mehr Unterstützung? Nutzen Sie unseren Vorlage und erstellen Sie sich einen
+#                  KI-Agenten, der Sie bei der Datenanalyse begleitet."),
+#                )
+#              )
+#            )
+#          ),
+
+         # 5. Grafiken ----
+
+        #  div(
+        #    style = "display:flex; align-items:flex-start; margin-top:40px;",
+        #
+        #    # Bild
+        #    div(
+        #      style = "margin: 0px 25px 20px 10px;",
+        #      img(src='www/gpt_schritt_4.png',
+        #          class = "img-responsive",
+        #          alt = "Symbol Grafik-Download",
+        #          style = "
+        # display:block;
+        # margin-top:10px;
+        # border:2px solid #B16FAB;
+        # border-radius:15px;
+        # max-width:100px;"
+        #      )
+        #    ),
+        #
+        #    # Text + Dropdown rechts
+        #    div(
+        #
+        #      p(strong(style = "text-align: left; font-size: 18px; margin-left: 15px;",
+        #               "5. Ergänzen Sie den KI-Bericht zur Veranschaulichung mit Grafiken.")
+        #      ),
+        #
+        #      column(
+        #        width = 3,
+        #        div(style = "display: flex; margin-right:10px; margin-top: 10px; width: 100%",
+        #            actionButton(
+        #              ns("download_all_png_client"),
+        #              label = tagList(icon("download"), "Grafiken herunterladen (ZIP)",),
+        #              class = "rosa-button"),
+        #        )
+        #      ),
+        #      column(
+        #        width = 5,
+        #        p(" Die passenden Grafiken zu dem Datenbündel können Sie hier herunterladen
+        #           um Ihre Analyse damit zu ergänzen")
+        #      )
+        #    ) ,
+        #    tags$script(HTML(sprintf("
+        #     (function() {
+        #       function dateStr(){ return new Date().toISOString().slice(0,10); }
+        #
+        #       function sanitize(name){
+        #         return String(name)
+        #         .replace(/[\\\\/:*?'<>|]+/g, '_')
+        #         .replace(/_+/g, '_')
+        #         .replace(/^_+|_+$/g, '');
+        #     }
+        #
+        #     function filenameFromPlotly(el, idx){
+        #       try {
+        #         var wrap = el.closest ? el.closest('.dl-chart') : null;
+        #         var fn = wrap && wrap.getAttribute ? wrap.getAttribute('data-filename') : null;
+        #
+        #         if (fn && fn.trim()) {
+        #           fn = sanitize(fn.trim());
+        #           return fn.toLowerCase().endsWith('.png') ? fn : fn + '.png';
+        #         }
+        #
+        #         var title = null;
+        #         if (el.layout && el.layout.title) {
+        #           title = typeof el.layout.title === 'string'
+        #             ? el.layout.title
+        #             : el.layout.title.text;
+        #         }
+        #
+        #         var base = title ? sanitize(title) : ('plot' + (idx + 1));
+        #         return base + '.png';
+        #       } catch(e){
+        #         return 'plot' + (idx + 1) + '.png';
+        #       }
+        #     }
+        #
+        #     async function plotlyToPNGBlob(el){
+        #       var w = Math.max(el.offsetWidth || 0, 800);
+        #       var h = Math.round(w * 9 / 16);
+        #
+        #       var dataUrl = await Plotly.toImage(el, {
+        #         format: 'png',
+        #         width: w,
+        #         height: h,
+        #         scale: 2
+        #       });
+        #
+        #       var res = await fetch(dataUrl);
+        #       return await res.blob();
+        #     }
+        #
+        #     document.addEventListener('click', async function(ev){
+        #       var btn = ev.target.closest('#%s');
+        #       if (!btn) return;
+        #
+        #       if (!window.Plotly || !Plotly.toImage) {
+        #         alert('Plotly wurde nicht gefunden.');
+        #         return;
+        #       }
+        #
+        #       var plots = Array.from(document.querySelectorAll('.js-plotly-plot'))
+        #         .filter(function(el){
+        #           return el && el.offsetParent !== null;
+        #         });
+        #
+        #       var seen = new Set();
+        #       plots = plots.filter(function(el){
+        #         if (seen.has(el)) return false;
+        #         seen.add(el);
+        #         return true;
+        #       });
+        #
+        #       if (!plots.length){
+        #         alert('Keine Plotly-Instanzen gefunden.');
+        #         return;
+        #       }
+        #
+        #       var old = btn.innerText;
+        #       btn.disabled = true;
+        #       btn.innerText = 'Erzeuge ZIP...';
+        #
+        #       try {
+        #         var zip = new JSZip();
+        #
+        #         for (var i = 0; i < plots.length; i++){
+        #           var plot = plots[i];
+        #           var name = filenameFromPlotly(plot, i);
+        #
+        #           try {
+        #             var blob = await plotlyToPNGBlob(plot);
+        #             zip.file(name, blob);
+        #           } catch(e) {
+        #             console.error('Fehler beim Rendern von', name, e);
+        #           }
+        #         }
+        #
+        #         var content = await zip.generateAsync({
+        #           type: 'blob',
+        #           compression: 'STORE'
+        #         });
+        #
+        #         saveAs(content, 'alle_grafiken_' + dateStr() + '.zip');
+        #       } catch(e){
+        #         console.error(e);
+        #         alert('Fehler beim Erzeugen des ZIP.');
+        #       } finally {
+        #         btn.disabled = false;
+        #         btn.innerText = old;
+        #       }
+        #     }, false);
+        #     })();", ns("download_all_png_client"))))
+        #  )
       )
     )
 
@@ -796,125 +919,125 @@ max-width:100px;"
 
     ## FAQ  ----
 
-    fluidRow(id = "faq",
-             column(
-               width = 9,
-               # h3("Fragen und Antworten"),
-               # reactable::reactableOutput(ns("faq_table")),
-               h2("Fragen und Antworten"),
-
-               tags$details(
-                 tags$summary(strong(class = "faq-summary",
-                                     "Welche Technologie steckt hinter dem MINT-DataLab-GPT")),
-                 br(),
-                 p("Der MINT-DataLab-GPT ist eine KI-Anwendung, die auf der Grundlage von ChatGPT funktioniert.
-              GPT steht für Generative Pre-Trained Transformer und ist eine Erweiterung der Funktionen von ChatGPT.
-              Diese Erweiterung besteht darin, dass ChatGPT mit Wissen aus dem MINT-DataLab
-              trainiert wurde und darauf spezialisiert ist, Nutzende bei der Analyse von Daten zu unterstützen.")
-               ),
-
-               tags$details(
-                 tags$summary(strong(class = "faq-summary",
-                                     "Kann ich den MINT-DataLab-GPT auch ohne OpenAI-Konto nutzen?")),
-                 br(),
-                 p("Ja, die Nutzung des MINT-DataLab-GPT ist auch ohne Anmeldung im offenen Chatfenster von OpenAI möglich.")
-               ),
-
-               tags$details(
-                 tags$summary(strong(class = "faq-summary",
-                                     "Kann ich dem Bericht vertrauen, den die KI generiert?")),
-                 br(),
-                 p("Die KI generiert den Bericht auf der Grundlage von den hochgeladenen Daten
-            aus dem MINT-DataLab. Die KI wurde trainiert, keine externen Daten hinzuzunehmen,
-            außer sie wird explizit darum gebeten. Wir haben sie auch angewiesen,
-            nicht zu halluzinieren. Es kann jedoch zum aktuellen Zeitpunkt bei der Arbeit mit KI
-            nie komplett ausgeschlossen werden, dass doch Halluzinationen stattfinden.
-            Wir empfehlen, die Angaben im Bericht nach der Erstellung noch einmal zu kontrollieren.
-            Dazu können die Grafiken und Erläuterungen auf dieser Seite genutzt werden.")
-               ),
-
-               tags$details(
-                 tags$summary(strong(class = "faq-summary",
-                                     "Welche Quellen muss ich angeben, wenn ich den MINT-DataLab-GPT nutze?")),
-                 br(),
-                 HTML("
-    <p>Beim Herunterladen der Grafiken oder Daten werden die zugrundeliegenden Datenquellen automatisch mitgeliefert.</p>
-    <p>Der MINT-DataLab-GPT ergänzt zusätzlich Quellen von Kurzanalysen des MINT-DataLabs, die er genutzt hat,
-    oder Online-Recherchen, die zusätzlich angefragt wurden.</p>
-    <p>Je nach Kontext oder Zweck der Nutzung empfehlen wir, aus Gründen der Transparenz
-    auf die Unterstützung durch ein KI-Modell und den Einsatz des MINT-DataLab-GPT hinzuweisen.
-    Bitte prüfen sie den rechtlichen Rahmen Ihres Anwendungsbereichs und ob die Verwendung von KI ggf. verpflichtend transparent gemacht werden muss.
-    <p>Empfohlene Formulierung:</p>
-    <blockquote>Erstellt unter Verwendung des angepassten GPT-Sprachmodells von MINTvernetzt (MINT-DataLab-GPT) auf Basis von OpenAI-Technologie.</blockquote>
-  ")
-               ),
-
-               tags$details(
-                 tags$summary(class = "faq-summary",
-                              "Kann ich auch andere Daten mit dem MINT-DataLab-GPT analysieren?"),
-                 br(),
-                 HTML("
-    <p>Der MINT-DataLab-GPT ist auf die Daten des MINT-DataLabs spezialisiert, kann jedoch grundsätzlich auch andere oder eigene Daten verarbeiten.</p>
-    <p>Hinweis: Externe Formate können zu Lesefehlern führen. Bitte prüfen Sie die Korrektheit Ihrer Daten sorgfältig.</p>
-  ")
-               ),
-
-               tags$details(
-                 tags$summary(strong(class = "faq-summary",
-                                     "Wie kann ich das Ergebnis der Analyse exportieren?")),
-                 br(),
-                 HTML("
-    <p>Der MINT-DataLab-GPT liefert direkt nutzbare Textbausteine, die sich flexibel
-    in Berichte oder Anträge kopieren lassen und dort weiterbearbeiten. Wie bei der Nutzung anderer
-    KI-Chats kann zusätzlich das Format des gewünschten Outputs spezifiziert werden.</p>
-    <p>Der Daten-Export für die Nutzung mit dem GPT läuft über eine <code>.txt</code>-Datei. Der Inhalt der Datei kann
-    durch \"Copy & Paste\" direkt in den Chat kopiert werden.</p>  ")
-                 # <p>Beispielhafter Export:</p>
-                 # <img src='www/beispiel_export.png' alt='Beispiel Export' style='max-width: 100%; border: 1px solid #ccc; border-radius: 8px;'>
-               ),
-
-               tags$details(
-                 tags$summary(strong(class = "faq-summary","Ich habe ein Fehlverhalten festgestellt, wo kann ich das melden?")),
-                 br(),
-                 HTML("
-    <p>Wir entwickeln den MINT-DataLab-GPT kontinuierlich weiter und auch das
-    zugrundeliegende KI-Modell von OpenAI kann sich verändern.</p>
-    <p>Falls Ihnen ein Fehlverhalten auffällt oder Sie Feedback haben, wie die Nutzung
-    zukünftig noch verbessert werden könnte, schreiben Sie uns gerne eine kurze Nachricht per E-Mail an:</p>
-    <p><a href='mailto:katharina.brunner@mint-vernetzt.de?subject=Feedback%20Argumentationshilfe'>katharina.brunner@mint-vernetzt.de</a></p>
-    <p>Vielen Dank!</p>
-  ")
-               ),
-
-               p("Sollten Sie weitere Fragen haben, schreiben Sie gerne eine Nachricht per ",
-                 tags$a(href = "mailto:katharina.brunner@mint-vernetzt.de?subject= ausserschulische Daten MINT-Datalab", "E-Mail"),
-                 ". Da der MINT-DataLab-GPT sich noch in der Testphase befindet,
-              freuen wir uns auch über Hinweise, wenn es Irritationen oder Auffälligkeiten gab."),
-
-               br(),
-
-               # Nutzungshinweis ####
-               h2("Nutzungshinweis"),
-               p("Der MINT-DataLab-GPT ist eine KI-Anwendung, die auf Technologie von OpenAI basiert.
-        Die Nutzung des MINT-DataLab-GPT erfordert daher ein aktives OpenAI-Konto.
-        Die bereitgestellten Inhalte werden automatisiert generiert und können unvollständig,
-        fehlerhaft oder veraltet sein. Die Nutzer:innen sind selbst für eine kritische Prüfung der
-        Ausgaben verantwortlich."),
-               p("Für den MINT-DataLab-GPT gelten folgende Nutzungsbedingungen, auf die auch
-        zu Beginn des Chats hingewiesen wird: ",
-                 tags$a(href = "www/Nutzungshinweis_Haftungsausschluss_GPT.pdf", target = "_blank", "Nutzungshinweis MINT-DataLab-GPT")),
-               p("MINTvernetzt und der Stifterverband übernehmen keine Haftung für Schäden
-          oder Nachteile, die aus der Verwendung der bereitgestellten Informationen entstehen.
-          Es gelten die allgemeinen Haftungsausschlüsse, wie im Impressum hinterlegt."),
-               p(),
-               p("Je nach Kontext und Zweck der Nutzung empfehlen wir aus Gründen der Transparenz,
-               auf die Unterstützung durch ein KI-Modell und insbesondere auf den Einsatz des
-               MINT-DataLab-GPT hinzuweisen. Dafür kann folgende Formulierung genutzt werden:",
-                 br(),
-                 "\"Erstellt unter Verwendung des angepassten GPT-Sprachmodells von
-               MINTvernetzt (MINT-DataLab-GPT) auf Basis von OpenAI-Technologie.\"")
-             )
-    ),
+  #   fluidRow(id = "faq",
+  #            column(
+  #              width = 9,
+  #              # h3("Fragen und Antworten"),
+  #              # reactable::reactableOutput(ns("faq_table")),
+  #              h2("Fragen und Antworten"),
+  #
+  #              tags$details(
+  #                tags$summary(strong(class = "faq-summary",
+  #                                    "Welche Technologie steckt hinter dem MINT-DataLab-GPT")),
+  #                br(),
+  #                p("Der MINT-DataLab-GPT ist eine KI-Anwendung, die auf der Grundlage von ChatGPT funktioniert.
+  #             GPT steht für Generative Pre-Trained Transformer und ist eine Erweiterung der Funktionen von ChatGPT.
+  #             Diese Erweiterung besteht darin, dass ChatGPT mit Wissen aus dem MINT-DataLab
+  #             trainiert wurde und darauf spezialisiert ist, Nutzende bei der Analyse von Daten zu unterstützen.")
+  #              ),
+  #
+  #              tags$details(
+  #                tags$summary(strong(class = "faq-summary",
+  #                                    "Kann ich den MINT-DataLab-GPT auch ohne OpenAI-Konto nutzen?")),
+  #                br(),
+  #                p("Ja, die Nutzung des MINT-DataLab-GPT ist auch ohne Anmeldung im offenen Chatfenster von OpenAI möglich.")
+  #              ),
+  #
+  #              tags$details(
+  #                tags$summary(strong(class = "faq-summary",
+  #                                    "Kann ich dem Bericht vertrauen, den die KI generiert?")),
+  #                br(),
+  #                p("Die KI generiert den Bericht auf der Grundlage von den hochgeladenen Daten
+  #           aus dem MINT-DataLab. Die KI wurde trainiert, keine externen Daten hinzuzunehmen,
+  #           außer sie wird explizit darum gebeten. Wir haben sie auch angewiesen,
+  #           nicht zu halluzinieren. Es kann jedoch zum aktuellen Zeitpunkt bei der Arbeit mit KI
+  #           nie komplett ausgeschlossen werden, dass doch Halluzinationen stattfinden.
+  #           Wir empfehlen, die Angaben im Bericht nach der Erstellung noch einmal zu kontrollieren.
+  #           Dazu können die Grafiken und Erläuterungen auf dieser Seite genutzt werden.")
+  #              ),
+  #
+  #              tags$details(
+  #                tags$summary(strong(class = "faq-summary",
+  #                                    "Welche Quellen muss ich angeben, wenn ich den MINT-DataLab-GPT nutze?")),
+  #                br(),
+  #                HTML("
+  #   <p>Beim Herunterladen der Grafiken oder Daten werden die zugrundeliegenden Datenquellen automatisch mitgeliefert.</p>
+  #   <p>Der MINT-DataLab-GPT ergänzt zusätzlich Quellen von Kurzanalysen des MINT-DataLabs, die er genutzt hat,
+  #   oder Online-Recherchen, die zusätzlich angefragt wurden.</p>
+  #   <p>Je nach Kontext oder Zweck der Nutzung empfehlen wir, aus Gründen der Transparenz
+  #   auf die Unterstützung durch ein KI-Modell und den Einsatz des MINT-DataLab-GPT hinzuweisen.
+  #   Bitte prüfen sie den rechtlichen Rahmen Ihres Anwendungsbereichs und ob die Verwendung von KI ggf. verpflichtend transparent gemacht werden muss.
+  #   <p>Empfohlene Formulierung:</p>
+  #   <blockquote>Erstellt unter Verwendung des angepassten GPT-Sprachmodells von MINTvernetzt (MINT-DataLab-GPT) auf Basis von OpenAI-Technologie.</blockquote>
+  # ")
+  #              ),
+  #
+  #              tags$details(
+  #                tags$summary(class = "faq-summary",
+  #                             "Kann ich auch andere Daten mit dem MINT-DataLab-GPT analysieren?"),
+  #                br(),
+  #                HTML("
+  #   <p>Der MINT-DataLab-GPT ist auf die Daten des MINT-DataLabs spezialisiert, kann jedoch grundsätzlich auch andere oder eigene Daten verarbeiten.</p>
+  #   <p>Hinweis: Externe Formate können zu Lesefehlern führen. Bitte prüfen Sie die Korrektheit Ihrer Daten sorgfältig.</p>
+  # ")
+  #              ),
+  #
+  #              tags$details(
+  #                tags$summary(strong(class = "faq-summary",
+  #                                    "Wie kann ich das Ergebnis der Analyse exportieren?")),
+  #                br(),
+  #                HTML("
+  #   <p>Der MINT-DataLab-GPT liefert direkt nutzbare Textbausteine, die sich flexibel
+  #   in Berichte oder Anträge kopieren lassen und dort weiterbearbeiten. Wie bei der Nutzung anderer
+  #   KI-Chats kann zusätzlich das Format des gewünschten Outputs spezifiziert werden.</p>
+  #   <p>Der Daten-Export für die Nutzung mit dem GPT läuft über eine <code>.txt</code>-Datei. Der Inhalt der Datei kann
+  #   durch \"Copy & Paste\" direkt in den Chat kopiert werden.</p>  ")
+  #                # <p>Beispielhafter Export:</p>
+  #                # <img src='www/beispiel_export.png' alt='Beispiel Export' style='max-width: 100%; border: 1px solid #ccc; border-radius: 8px;'>
+  #              ),
+  #
+  #              tags$details(
+  #                tags$summary(strong(class = "faq-summary","Ich habe ein Fehlverhalten festgestellt, wo kann ich das melden?")),
+  #                br(),
+  #                HTML("
+  #   <p>Wir entwickeln den MINT-DataLab-GPT kontinuierlich weiter und auch das
+  #   zugrundeliegende KI-Modell von OpenAI kann sich verändern.</p>
+  #   <p>Falls Ihnen ein Fehlverhalten auffällt oder Sie Feedback haben, wie die Nutzung
+  #   zukünftig noch verbessert werden könnte, schreiben Sie uns gerne eine kurze Nachricht per E-Mail an:</p>
+  #   <p><a href='mailto:katharina.brunner@mint-vernetzt.de?subject=Feedback%20Argumentationshilfe'>katharina.brunner@mint-vernetzt.de</a></p>
+  #   <p>Vielen Dank!</p>
+  # ")
+  #              ),
+  #
+  #              p("Sollten Sie weitere Fragen haben, schreiben Sie gerne eine Nachricht per ",
+  #                tags$a(href = "mailto:katharina.brunner@mint-vernetzt.de?subject= ausserschulische Daten MINT-Datalab", "E-Mail"),
+  #                ". Da der MINT-DataLab-GPT sich noch in der Testphase befindet,
+  #             freuen wir uns auch über Hinweise, wenn es Irritationen oder Auffälligkeiten gab."),
+  #
+  #              br(),
+  #
+  #              # Nutzungshinweis ####
+  #              h2("Nutzungshinweis"),
+  #              p("Der MINT-DataLab-GPT ist eine KI-Anwendung, die auf Technologie von OpenAI basiert.
+  #       Die Nutzung des MINT-DataLab-GPT erfordert daher ein aktives OpenAI-Konto.
+  #       Die bereitgestellten Inhalte werden automatisiert generiert und können unvollständig,
+  #       fehlerhaft oder veraltet sein. Die Nutzer:innen sind selbst für eine kritische Prüfung der
+  #       Ausgaben verantwortlich."),
+  #              p("Für den MINT-DataLab-GPT gelten folgende Nutzungsbedingungen, auf die auch
+  #       zu Beginn des Chats hingewiesen wird: ",
+  #                tags$a(href = "www/Nutzungshinweis_Haftungsausschluss_GPT.pdf", target = "_blank", "Nutzungshinweis MINT-DataLab-GPT")),
+  #              p("MINTvernetzt und der Stifterverband übernehmen keine Haftung für Schäden
+  #         oder Nachteile, die aus der Verwendung der bereitgestellten Informationen entstehen.
+  #         Es gelten die allgemeinen Haftungsausschlüsse, wie im Impressum hinterlegt."),
+  #              p(),
+  #              p("Je nach Kontext und Zweck der Nutzung empfehlen wir aus Gründen der Transparenz,
+  #              auf die Unterstützung durch ein KI-Modell und insbesondere auf den Einsatz des
+  #              MINT-DataLab-GPT hinzuweisen. Dafür kann folgende Formulierung genutzt werden:",
+  #                br(),
+  #                "\"Erstellt unter Verwendung des angepassten GPT-Sprachmodells von
+  #              MINTvernetzt (MINT-DataLab-GPT) auf Basis von OpenAI-Technologie.\"")
+  #            )
+  #   ),
 
 
     funct_footer()
@@ -1898,9 +2021,12 @@ ui_mint_frauen <- function(id){
 
 mod_argumentation_server <- function(id){
 
+
   moduleServer( id, function(input, output, session){
     ns <- session$ns
     r <- reactiveValues()
+
+    ## Input Datengrundlage ####
 
     observeEvent(input$region_argumentationshilfe, {
       r$region_argumentationshilfe <- input$region_argumentationshilfe
@@ -1920,23 +2046,6 @@ mod_argumentation_server <- function(id){
 
     }, ignoreInit = FALSE)
 
-
-    ## Farb-Wechsel ----
-    # observeEvent(input$frauen_fokus_select, {
-    #   if (isTRUE(input$frauen_fokus_select)) {
-    #     shinyjs::runjs(sprintf(
-    #       "document.getElementById('%s').setAttribute('style', '%s');",
-    #       ns("ziel_col"),
-    #       "border: 1px solid #154194; border-radius: 15px; background-color: #15419420; margin-top: 40px;"
-    #     ))
-    #   } else {
-    #     shinyjs::runjs(sprintf(
-    #       "document.getElementById('%s').setAttribute('style', '%s');",
-    #       ns("ziel_col"),
-    #       "margin-top: 40px;"  # oder dein Default-Style
-    #     ))
-    #   }
-    # })
 
     ## Download der gesemmelten Daten ----
 
