@@ -2199,12 +2199,12 @@ balkenbuilder_plotly <- function(df, titel, x, y, yaxis_size = 11, orientation =
 
         out <- plotly::plot_ly(df, x = as.formula(paste0("~`", y, "`")), y = as.formula(paste0("~`", x, "`")),
                                marker = list(color = color),
-                               type = "bar", orientation = "h", hovertext = as.formula("~`.tooltip`"), hovertemplate = "%{hovertext}<extra></extra>")
+                               type = "bar", orientation = "h", hovertext = as.formula("~I(`.tooltip`)"), hovertemplate = "%{hovertext}<extra></extra>")
       } else {
 
         out <- plotly::plot_ly(df, x = as.formula(paste0("~`", y, "`")), y = as.formula(paste0("~`", x, "`")),
                                color = as.formula(paste0("~`", group, "`")), colors = color,
-                               type = "bar", orientation = "h", hovertext = as.formula("~`.tooltip`"),
+                               type = "bar", orientation = "h", hovertext = as.formula("~I(`.tooltip`)"),
                                hovertemplate = "%{hovertext}<extra></extra>")
       }
 
@@ -2366,11 +2366,11 @@ balkenbuilder_plotly <- function(df, titel, x, y, yaxis_size = 11, orientation =
 
         out <- plotly::plot_ly(df, x = as.formula(paste0("~`", x, "`")), y = as.formula(paste0("~`", y, "`")),
                                marker = list(color = color),
-                               type = "bar", orientation = "v", hovertext = as.formula("~`.tooltip`"), hovertemplate = "%{hovertext}<extra></extra>")
+                               type = "bar", orientation = "v", hovertext = as.formula("~I(`.tooltip`)"), hovertemplate = "%{hovertext}<extra></extra>")
       } else {
         out <- plotly::plot_ly(df, x = as.formula(paste0("~`", x, "`")), y = as.formula(paste0("~`", y, "`")),
                                color = as.formula(paste0("~`", group, "`")), colors = color,
-                               type = "bar", orientation = "v", hovertext = as.formula("~`.tooltip`"), hovertemplate = "%{hovertext}<extra></extra>")
+                               type = "bar", orientation = "v", hovertext = as.formula("~I(`.tooltip`)"), hovertemplate = "%{hovertext}<extra></extra>")
       }
 
     out <- out %>%
